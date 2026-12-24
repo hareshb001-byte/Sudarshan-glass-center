@@ -1,5 +1,5 @@
-const CACHE='sudarshan-v5';
-const SHELL=['./','./index.html','./admin.html','./manifest.json','./admin-manifest.json','./icons/icon.svg','./data.json'];
+const CACHE='sudarshan-v6';
+const SHELL=['./','./index.html','./admin.html','./calculator.html','./manifest.json','./admin-manifest.json','./icons/icon.svg','./data.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{

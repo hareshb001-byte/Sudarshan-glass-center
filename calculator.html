@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Calculator — Sudarshan Glass Centre</title>
+<meta name="description" content="Sudarshan Glass Centre glass calculator — size, rate, dhar aur bill ek jagah.">
+<meta name="theme-color" content="#050f22">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{--navy:#050f22;--navy2:#0a1c3a;--card:rgba(255,255,255,.06);--line:rgba(195,206,221,.28);--white:#f4f7fb;--silver:#c3cedd;--muted:#93a5bd;--green:#25d366}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(120% 60% at 50% 0%,#10294f 0%,var(--navy) 55%);color:var(--white);min-height:100vh;padding:18px 14px 110px}
+.wrap{max-width:640px;margin:0 auto}
+header{text-align:center;padding:10px 0 18px}
+header img{width:74px;height:74px;border-radius:50%;border:2px solid var(--silver);object-fit:cover;background:#fff}
+.kicker{letter-spacing:.32em;font-size:10.5px;color:var(--silver);text-transform:uppercase;margin-top:12px}
+h1{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:clamp(30px,8.5vw,42px);line-height:1.1;margin-top:6px}
+h1 em{display:block;font-style:normal;color:var(--silver);font-size:.62em}
+.since{letter-spacing:.28em;font-size:11px;color:var(--silver);margin-top:10px;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px;backdrop-filter:blur(8px)}
+.card h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--silver);margin-bottom:12px}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px;letter-spacing:.04em}
+input,select{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:rgba(5,15,34,.65);color:var(--white);font-size:16px;outline:none}
+input:focus,select:focus{border-color:var(--silver)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.seg button{padding:12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--silver);font-size:15px;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--white);color:#071631;border-color:var(--white)}
+.seg button:disabled{opacity:.35}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+.checks label{display:flex;align-items:center;gap:8px;margin:0;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:14px;color:var(--white);cursor:pointer}
+.checks input{width:20px;height:20px;accent-color:#e8eef7}
+.rate-line{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:12px;border-radius:12px;background:rgba(5,15,34,.55);border:1px dashed var(--line)}
+.rate-line b{font-size:20px}
+.rate-line span{color:var(--muted);font-size:12.5px}
+.note{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+.warn{color:#ffb4b4}
+.calc{font-size:14.5px;line-height:1.9}
+.calc div{display:flex;justify-content:space-between;gap:12px}
+.calc .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:6px;font-size:19px;font-weight:700}
+.btn{display:block;width:100%;padding:15px;border-radius:14px;border:0;font-size:16px;font-weight:700;cursor:pointer;text-align:center;text-decoration:none}
+.btn-main{background:var(--white);color:#071631;margin-top:14px}
+.btn-wa{background:var(--green);color:#06351a}
+.btn-glass{background:rgba(255,255,255,.1);color:var(--white);border:1px solid var(--line)}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(195,206,221,.16)}
+.item:last-child{border-bottom:0}
+.rect-wrap{flex:0 0 92px;display:flex;flex-direction:column;align-items:center;gap:5px}
+.rect{border:2px solid var(--silver);border-radius:4px;background:linear-gradient(135deg,rgba(195,206,221,.30),rgba(195,206,221,.06) 55%,rgba(195,206,221,.22));position:relative;overflow:hidden}
+.rect::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.35) 45%,transparent 60%)}
+.rect-wrap small{color:var(--muted);font-size:11px;text-align:center}
+.item .info{flex:1;min-width:0;font-size:13.5px;line-height:1.65;color:#dbe4f0}
+.item .info b{color:var(--white);font-size:14.5px}
+.item .amt{font-weight:700;font-size:16px;white-space:nowrap}
+.item .acts{margin-top:6px;display:flex;gap:14px}
+.item .acts button{background:none;border:0;color:var(--silver);font-size:13px;text-decoration:underline;cursor:pointer;padding:4px 0}
+.grand{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.grand b{font-size:26px}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:14px 0}
+details.card summary{cursor:pointer;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--silver);font-weight:600}
+.rates{font-size:13.5px;line-height:1.8;margin-top:10px;color:#dbe4f0}
+.rates h3{color:var(--white);font-size:14px;margin:12px 0 2px}
+.rates div{display:flex;justify-content:space-between;gap:10px}
+.rates span:last-child{white-space:nowrap;color:var(--silver)}
+.foot{text-align:center;color:var(--muted);font-size:13px;margin-top:18px;line-height:1.8}
+.foot a{color:var(--silver)}
+.bill-head{display:none}
+@media print{
+  body{background:#fff;color:#111;padding:0}
+  header,.no-print,.foot{display:none!important}
+  .wrap{max-width:100%}
+  .card{background:#fff;border:0;backdrop-filter:none;padding:8px 0;margin:0}
+  .card h2{color:#333}
+  .item .info{color:#222}.item .info b{color:#000}
+  .rect{border-color:#555;background:#eef2f7}
+  .bill-head{display:block;text-align:center;border-bottom:2px solid #111;padding-bottom:10px;margin-bottom:8px}
+  .bill-head h2{font-family:Georgia,serif;font-size:26px;color:#000;text-transform:none;letter-spacing:0}
+  .bill-head p{font-size:13px;color:#333}
+  .grand b{color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="icons/icon.svg" alt="Sudarshan Glass Centre logo">
+  <div class="kicker">Premium Glass &amp; Interiors</div>
+  <h1>Sudarshan <em>Glass Calculator</em></h1>
+  <div class="since">— Since 1996 —</div>
+</header>
+
+<section class="card no-print">
+  <h2>1 · Glass Chuno</h2>
+  <label for="glass">Glass type + thickness</label>
+  <select id="glass"></select>
+  <label>Normal ya Toughened?</label>
+  <div class="seg">
+    <button type="button" id="segNormal" class="on">Normal</button>
+    <button type="button" id="segTough">Toughened</button>
+  </div>
+  <div class="rate-line"><span id="rateLabel">Rate</span><b id="rateVal">—</b></div>
+  <label for="customRate">Custom rate ₹/sqft (khali rakho toh list rate lagega)</label>
+  <input id="customRate" type="number" inputmode="decimal" min="0" placeholder="Custom rate ho toh yahan likho">
+  <p class="note" id="rateNote"></p>
+</section>
+
+<section class="card no-print">
+  <h2>2 · Size + Quantity</h2>
+  <label for="quick">Quick size (jaise 18x24 ya 1824)</label>
+  <input id="quick" type="text" inputmode="text" placeholder="18x24">
+  <div class="row3">
+    <div><label for="w">Width (inch)</label><input id="w" type="number" inputmode="decimal" min="0" value="18"></div>
+    <div><label for="h">Height (inch)</label><input id="h" type="number" inputmode="decimal" min="0" value="24"></div>
+    <div><label for="qty">Quantity (pcs)</label><input id="qty" type="number" inputmode="numeric" min="1" value="2"></div>
+  </div>
+  <label>Dhar (sirf jo chahiye wahi tick karo)</label>
+  <div class="checks">
+    <label><input type="checkbox" id="crystal" checked> Crystal Dhar ₹10/RFT</label>
+    <label><input type="checkbox" id="pel"> Pel Dhar ₹35/RFT</label>
+  </div>
+  <label for="other">Other charge ₹ (ho toh)</label>
+  <input id="other" type="number" inputmode="decimal" min="0" placeholder="0">
+</section>
+
+<section class="card no-print">
+  <h2>3 · Hisaab</h2>
+  <div class="calc" id="preview"></div>
+  <button class="btn btn-main" id="addBtn" type="button">+ Bill Mein Add Karo</button>
+</section>
+
+<section class="card" id="billCard">
+  <div class="bill-head">
+    <h2>Sudarshan Glass Centre</h2>
+    <p>Premium Glass &amp; Interiors · Since 1996 · WhatsApp: 81601 77624</p>
+  </div>
+  <h2 class="no-print">4 · Bill</h2>
+  <div class="row no-print">
+    <div><label for="party">Party / Customer naam</label><input id="party" type="text" placeholder="Naam likho"></div>
+    <div><label for="phone">Customer WhatsApp number</label><input id="phone" type="tel" inputmode="tel" placeholder="10 digit number"></div>
+  </div>
+  <div class="row no-print">
+    <div><label for="billNo">Bill number</label><input id="billNo" type="text"></div>
+    <div><label for="billDate">Date</label><input id="billDate" type="date"></div>
+  </div>
+  <p class="note" id="billMeta"></p>
+  <div id="items"></div>
+  <div class="grand"><span>Grand Total</span><b id="grand">₹0</b></div>
+  <div class="btnrow no-print">
+    <a class="btn btn-wa" id="waShare" href="#" target="_blank" rel="noopener">WhatsApp Bhejo</a>
+    <button class="btn btn-glass" id="printBtn" type="button">Print / PDF</button>
+  </div>
+  <button class="btn btn-glass no-print" id="clearBtn" type="button" style="margin-top:10px">Naya Bill (sab saaf karo)</button>
+</section>
+
+<details class="card no-print">
+  <summary>Surat Rate List Dekho</summary>
+  <div class="rates" id="rateList"></div>
+  <p class="note">Crystal Dhar ₹10/RFT · Pel Dhar ₹35/RFT. Rate list mein jo glass nahi hai, uska custom rate upar likho — calculator rate invent nahi karta.</p>
+</details>
+
+<p class="foot no-print">
+  <a href="./">← Design Catalog</a> · <a href="https://wa.me/918160177624" target="_blank" rel="noopener">WhatsApp: 81601 77624</a><br>
+  Sudarshan Glass Centre · Since 1996
+</p>
+</div>
+
+<script>
+/* Surat rate list — [label, normalRate, toughenedRate|null, fixedChargePerPc?] */
+const GROUPS=[
+["Plain Glass",[
+ ["12mm Plain",125,160],["10mm Plain",115,145],["8mm Plain",110,127],
+ ["6mm Plain",73,105],["5mm Plain",60,85],["4mm Plain",50,75]]],
+["Mirror",[
+ ["6mm Mirror Saint Gobain",130,null],["5mm Mirror Saint Gobain",118,null],
+ ["4mm Mirror Saint Gobain",95,null],["5mm Extra Clear Mirror Sisecam",280,null],
+ ["4+4mm Laminated Mirror",195,null],["4+6mm Extra Clear Laminated Mirror",465,null],
+ ["5mm Extra Clear Mirror",225,null],["6mm Extra Clear Mirror Saint Gobain",290,null],
+ ["5mm Brown Mirror / Nickel Mirror",150,null]]],
+["Extra Clear Sisecam",[
+ ["12mm Extra Clear Sisecam",325,375],["10mm Extra Clear Sisecam",290,350],
+ ["8mm Extra Clear Sisecam",245,300],["6mm Extra Clear Sisecam",160,220],
+ ["5mm Extra Clear Sisecam",140,190],["4mm Extra Clear Sisecam",125,160]]],
+["Brown / Black",[
+ ["12mm Brown / Black",185,265],["10mm Brown / Black",170,245],
+ ["8mm Brown / Black",138,210],["5mm Brown / Black",75,125],["4mm Brown / Black",57,105]]],
+["Fluted Glass",[
+ ["5mm Brown Fluted / Gray Fluted",180,220],["8mm Fluted Moru",190,235],
+ ["10mm Fluted",235,275],["5mm Fluted",150,190],
+ ["5mm Extra Clear Fluted Reverse",195,240],["8mm Extra Clear Fluted Reverse",325,370],
+ ["10mm Extra Clear Fluted",325,375],["8mm Extra Clear Fluted",275,325],
+ ["5mm Extra Clear Fluted",190,225]]],
+["Other Glass",[
+ ["4mm White BPG Ready",150,null],["4mm Black BPG Ready",150,null],["5mm Wire Glass",125,null]]],
+["Plain Laminated",[
+ ["5+5mm Plain Laminated",220,320],["6+6mm Plain Laminated",245,345],
+ ["8+8mm Plain Laminated",320,420],["12+12mm Plain Laminated",400,550]]],
+["Bend Glass",[
+ ["12mm Bend Glass Saint Gobain",135,null,500],
+ ["12mm Bend Glass Double Fayring Saint Gobain",135,null,800],
+ ["6+6mm Laminated Bend",140,null,400],
+ ["12mm Toughened Bend Glass",null,null,0,"Rate ₹1200–1500 range hai — custom rate likho"]]]
+];
+const CRYSTAL=10,PEL=35,WA="918160177624";
+const $=id=>document.getElementById(id);
+const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+const num=(n,d=2)=>Number(n.toFixed(d)).toLocaleString("en-IN",{maximumFractionDigits:d});
+let tough=false,items=[],editIdx=-1;
+
+const sel=$("glass");
+GROUPS.forEach(([g,arr])=>{
+  const og=document.createElement("optgroup");og.label=g;
+  arr.forEach(([label,n,t,f,note])=>{
+    const o=document.createElement("option");
+    o.textContent=label;o.dataset.label=label;
+    o.dataset.normal=n==null?"":n;o.dataset.tough=t==null?"":t;
+    o.dataset.fixed=f||0;o.dataset.note=note||"";
+    og.appendChild(o);
+  });
+  sel.appendChild(og);
+});
+sel.value=[...sel.options].find(o=>o.dataset.label==="6mm Mirror Saint Gobain").value;
+
+$("rateList").innerHTML=GROUPS.map(([g,arr])=>
+  "<h3>"+g+"</h3>"+arr.map(([l,n,t,f])=>{
+    let r=n==null?"Custom":("₹"+n+(t?" / Tough ₹"+t:"")+(f?" + ₹"+f+"/pc":""));
+    return "<div><span>"+l+"</span><span>"+r+"/sqft</span></div>";
+  }).join("")
+).join("");
+
+function current(){
+  const o=sel.selectedOptions[0];
+  const normal=o.dataset.normal===""?null:+o.dataset.normal;
+  const toughRate=o.dataset.tough===""?null:+o.dataset.tough;
+  const custom=parseFloat($("customRate").value);
+  const listRate=tough&&toughRate!=null?toughRate:normal;
+  const rate=isFinite(custom)&&custom>0?custom:listRate;
+  const w=parseFloat($("w").value)||0,h=parseFloat($("h").value)||0;
+  const qty=Math.max(0,parseInt($("qty").value)||0);
+  const wf=w/12,hf=h/12,areaPc=wf*hf,area=areaPc*qty;
+  const perim=2*(wf+hf),rft=perim*qty;
+  const glassAmt=rate==null?0:area*rate;
+  const fixed=(+o.dataset.fixed||0)*qty;
+  const crystalAmt=$("crystal").checked?rft*CRYSTAL:0;
+  const pelAmt=$("pel").checked?rft*PEL:0;
+  const other=parseFloat($("other").value)||0;
+  return{label:o.dataset.label,tough:tough&&toughRate!=null,rate,custom:isFinite(custom)&&custom>0,
+    normal,toughRate,fixedPerPc:+o.dataset.fixed||0,note:o.dataset.note,
+    w,h,qty,wf,hf,areaPc,area,perim,rft,glassAmt,fixed,crystalAmt,pelAmt,other,
+    crystal:$("crystal").checked,pel:$("pel").checked,
+    total:glassAmt+fixed+crystalAmt+pelAmt+other};
+}
+function render(){
+  const c=current();
+  $("segNormal").classList.toggle("on",!tough);
+  $("segTough").classList.toggle("on",tough);
+  $("segTough").disabled=c.toughRate==null;
+  if(c.toughRate==null&&tough)tough=false;
+  $("rateLabel").textContent=c.custom?"Custom rate":(tough&&c.toughRate!=null?"Toughened rate":"List rate");
+  $("rateVal").textContent=c.rate==null?"Custom likho":"₹"+c.rate+"/sqft";
+  $("rateNote").innerHTML=c.note?('<span class="warn">'+c.note+"</span>"):
+    (c.toughRate==null?"Is glass ka ek hi rate hai, toughened alag nahi hai.":
+     "Default Normal hai — Toughened sirf tab chuno jab customer bole.");
+  const rows=[
+    ["Size",c.w+" × "+c.h+" inch ("+num(c.wf)+" × "+num(c.hf)+" ft)"],
+    ["Area per piece",num(c.areaPc)+" sqft"],
+    ["Total area ("+c.qty+" pcs)",num(c.area)+" sqft"],
+    ["Glass "+(c.rate==null?"":num(c.area)+" × ₹"+c.rate),inr(c.glassAmt)]
+  ];
+  if(c.fixed)rows.push(["Bend / fixed charge ("+c.qty+" × ₹"+c.fixedPerPc+")",inr(c.fixed)]);
+  if(c.crystal)rows.push(["Crystal Dhar "+num(c.rft)+" RFT × ₹"+CRYSTAL,inr(c.crystalAmt)]);
+  if(c.pel)rows.push(["Pel Dhar "+num(c.rft)+" RFT × ₹"+PEL,inr(c.pelAmt)]);
+  if(c.other)rows.push(["Other charge",inr(c.other)]);
+  $("preview").innerHTML=rows.map(r=>"<div><span>"+r[0]+"</span><span>"+r[1]+"</span></div>").join("")+
+    '<div class="tot"><span>Total</span><span>'+inr(c.total)+"</span></div>";
+  $("addBtn").textContent=editIdx>=0?"✓ Item Update Karo":"+ Bill Mein Add Karo";
+  renderBill();
+}
+function rectStyle(w,h){
+  const max=86,ratio=w/h;let rw,rh;
+  if(ratio>=1){rw=max;rh=Math.max(26,max/ratio)}else{rh=max;rw=Math.max(26,max*ratio)}
+  return "width:"+Math.round(rw)+"px;height:"+Math.round(rh)+"px";
+}
+function renderBill(){
+  const box=$("items");
+  if(!items.length){box.innerHTML='<p class="empty">Bill khali hai — upar hisaab karke "Bill Mein Add Karo" dabao.</p>';}
+  else box.innerHTML=items.map((c,i)=>
+    '<div class="item"><div class="rect-wrap"><div class="rect" style="'+rectStyle(c.w,c.h)+'"></div>'+
+    "<small>"+c.w+"×"+c.h+" inch<br>"+c.qty+" pcs</small></div>"+
+    '<div class="info"><b>'+(i+1)+". "+c.label+(c.tough?" (Toughened)":"")+"</b><br>"+
+    "Size "+c.w+"×"+c.h+" inch · "+c.qty+" pcs · Area "+num(c.area)+" sqft<br>"+
+    "Rate ₹"+c.rate+"/sqft · Glass "+inr(c.glassAmt)+
+    (c.fixed?"<br>Bend/fixed "+inr(c.fixed):"")+
+    (c.crystal?"<br>Crystal Dhar "+num(c.rft)+" RFT × ₹"+CRYSTAL+" = "+inr(c.crystalAmt):"")+
+    (c.pel?"<br>Pel Dhar "+num(c.rft)+" RFT × ₹"+PEL+" = "+inr(c.pelAmt):"")+
+    (c.other?"<br>Other "+inr(c.other):"")+
+    '<div class="acts no-print"><button type="button" data-edit="'+i+'">Edit</button>'+
+    '<button type="button" data-del="'+i+'">Delete</button></div></div>'+
+    '<div class="amt">'+inr(c.total)+"</div></div>"
+  ).join("");
+  const grand=items.reduce((s,c)=>s+c.total,0);
+  $("grand").textContent=inr(grand);
+  const party=$("party").value.trim(),date=$("billDate").value;
+  $("billMeta").textContent="Bill No: "+$("billNo").value+(date?" · Date: "+date.split("-").reverse().join("/"):"")+(party?" · Party: "+party:"");
+  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{items.splice(+b.dataset.del,1);save();render()});
+  box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>{
+    const c=items[+b.dataset.edit];editIdx=+b.dataset.edit;
+    sel.value=[...sel.options].find(o=>o.dataset.label===c.label).value;
+    tough=c.tough;$("customRate").value=c.custom?c.rate:"";
+    $("w").value=c.w;$("h").value=c.h;$("qty").value=c.qty;
+    $("crystal").checked=c.crystal;$("pel").checked=c.pel;$("other").value=c.other||"";
+    render();window.scrollTo({top:0,behavior:"smooth"});
+  });
+  const lines=["*Sudarshan Glass Centre*","Glass Bill No: "+$("billNo").value+
+    (date?" · "+date.split("-").reverse().join("/"):"")+(party?"\nParty: "+party:""),""];
+  items.forEach((c,i)=>{
+    lines.push((i+1)+". "+c.label+(c.tough?" (Toughened)":""));
+    lines.push("   Size "+c.w+"×"+c.h+" inch · "+c.qty+" pcs · "+num(c.area)+" sqft × ₹"+c.rate+" = "+inr(c.glassAmt));
+    if(c.fixed)lines.push("   Bend/fixed charge = "+inr(c.fixed));
+    if(c.crystal)lines.push("   Crystal Dhar "+num(c.rft)+" RFT × ₹"+CRYSTAL+" = "+inr(c.crystalAmt));
+    if(c.pel)lines.push("   Pel Dhar "+num(c.rft)+" RFT × ₹"+PEL+" = "+inr(c.pelAmt));
+    if(c.other)lines.push("   Other = "+inr(c.other));
+    lines.push("   Item Total: "+inr(c.total));
+  });
+  lines.push("","*Grand Total: "+inr(grand)+"*","","Sudarshan Glass Centre · Since 1996");
+  const phone=$("phone").value.replace(/\D/g,"");
+  const to=phone.length===10?"91"+phone:(phone.length>10?phone:"");
+  $("waShare").href="https://wa.me/"+to+"?text="+encodeURIComponent(lines.join("\n"));
+}
+function save(){
+  try{localStorage.setItem("sg-calc",JSON.stringify({items,party:$("party").value,phone:$("phone").value,billNo:$("billNo").value}))}catch(e){}
+}
+$("addBtn").onclick=()=>{
+  const c=current();
+  if(c.rate==null){alert("Is glass ka rate list mein nahi hai — custom rate likho.");$("customRate").focus();return}
+  if(!c.w||!c.h||!c.qty){alert("Size aur quantity sahi likho.");return}
+  if(editIdx>=0){items[editIdx]=c;editIdx=-1}else items.push(c);
+  save();render();
+  $("billCard").scrollIntoView({behavior:"smooth"});
+};
+$("segNormal").onclick=()=>{tough=false;render()};
+$("segTough").onclick=()=>{tough=true;render()};
+$("quick").addEventListener("input",e=>{
+  const v=e.target.value.trim().toLowerCase().replace(/[×*]/g,"x");
+  let m=v.match(/^(\d+(?:\.\d+)?)\s*x\s*(\d+(?:\.\d+)?)$/);
+  if(!m&&/^\d{4}$/.test(v))m=[v,v.slice(0,2),v.slice(2)];
+  if(!m&&/^\d{6}$/.test(v))m=[v,v.slice(0,3),v.slice(3)];
+  if(m){$("w").value=+m[1];$("h").value=+m[2];render()}
+});
+["glass","customRate","w","h","qty","crystal","pel","other","party","phone","billNo","billDate"]
+  .forEach(id=>$(id).addEventListener("input",()=>{save();render()}));
+$("printBtn").onclick=()=>window.print();
+$("clearBtn").onclick=()=>{
+  if(!confirm("Naya bill? Saare items saaf ho jayenge."))return;
+  items=[];editIdx=-1;$("party").value="";$("phone").value="";
+  $("billNo").value=newBillNo();save();render();
+};
+function newBillNo(){
+  const d=new Date();
+  return "SG-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+
+    String(d.getDate()).padStart(2,"0")+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
+}
+$("billDate").value=new Date().toISOString().slice(0,10);
+$("billNo").value=newBillNo();
+try{
+  const s=JSON.parse(localStorage.getItem("sg-calc")||"null");
+  if(s){items=s.items||[];$("party").value=s.party||"";$("phone").value=s.phone||"";if(s.billNo)$("billNo").value=s.billNo}
+}catch(e){}
+render();
+if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>

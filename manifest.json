@@ -1,7 +1,7 @@
 {
   "name": "Sudarshan Glass Centre",
   "short_name": "Sudarshan Glass",
-  "description": "Sudarshan Glass Centre design catalog \u2014 Since 1996",
+  "description": "Sudarshan Glass Centre design catalog — Since 1996",
   "lang": "en",
   "start_url": "./index.html",
   "scope": "./",
@@ -53,6 +53,20 @@
           "sizes": "512x512",
           "type": "image/svg+xml",
           "purpose": "any maskable"
+        }
+      ]
+    },
+    {
+      "name": "Glass Calculator",
+      "short_name": "Calculator",
+      "description": "Glass size, rate, dhar aur bill",
+      "url": "./calculator.html",
+      "icons": [
+        {
+          "src": "icons/icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml",
+          "purpose": "any"
         }
       ]
     }
