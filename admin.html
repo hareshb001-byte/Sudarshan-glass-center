@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><title>Owner Add — Sudarshan Glass Centre</title>
 <style>
-:root{--gold:#d4af37;--gold2:#f3d27a;--cream:#fff6dd;--bg:#0b0b0d;--card:#16161a;--line:#2a2a30;--mut:#b8b3a4}
+:root{--gold:#d4af37;--gold2:#f3d27a;--cream:#fff8e7;--bg:#071426;--card:#0e2442;--line:#24466f;--mut:#b8c7dd}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;padding:22px 16px 40px}
 main{max-width:560px;margin:auto}h1{font-family:Georgia,serif;color:var(--gold2);font-size:24px;margin:0 0 6px}
 p{color:var(--mut);font-size:14px;line-height:1.55}label{display:block;font-size:13px;color:var(--gold2);margin:18px 0 6px;font-weight:700}
@@ -14,7 +14,7 @@ a{color:var(--gold2)}
 </style></head><body><main>
 <h1>Owner Add Design</h1>
 <p>Ye page sirf owner ke liye hai. Customer link par ye nahi dikhta. Photo add karne ke liye apna GitHub token daalo — token sirf is phone/browser mein save hoga, kahin bheja nahi jayega siwaye GitHub ko.</p>
-<label>GitHub Token (fine-grained, sirf sudarshan-glass-centre repo, Contents: Read and write)</label>
+<label>GitHub Token (fine-grained, sirf Sudarshan-glass-center repo, Contents: Read and write)</label>
 <input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
 <label>Category</label><select id="category"></select>
 <label>Design ka naam (khali chhodo toh category ka naam lagega)</label>
@@ -23,11 +23,11 @@ a{color:var(--gold2)}
 <img id="preview" alt="Preview">
 <button id="add">Design Add Karo</button>
 <div id="status">Taiyaar hai.</div>
-<p class="small">Token banana: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Repository access: sirf <b>sudarshan-glass-centre</b> → Permissions: Contents <b>Read and write</b>. Token kisi ko mat bhejo, chat mein bhi nahi.</p>
+<p class="small">Token banana: GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Repository access: sirf <b>Sudarshan-glass-center</b> → Permissions: Contents <b>Read and write</b>. Token kisi ko mat bhejo, chat mein bhi nahi.</p>
 <p class="small"><a href="./">Customer catalog dekho</a></p>
 </main>
 <script>
-const OWNER='hareshb001-byte',REPO='sudarshan-glass-centre',BRANCH='main';
+const OWNER='hareshb001-byte',REPO='Sudarshan-glass-center',BRANCH='main';
 const $=id=>document.getElementById(id),status=$('status');
 $('token').value=localStorage.getItem('sgc_github_token')||'';
 let DATA=null;
