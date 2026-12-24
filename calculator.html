@@ -209,7 +209,8 @@ details.card[open] summary::after{content:'–'}
   <div class="grand"><span>Grand Total</span><b id="grand">₹0</b></div>
   <div class="btnrow no-print">
     <a class="btn btn-wa" id="waShare" href="#" target="_blank" rel="noopener">WhatsApp Bhejo</a>
-    <button class="btn btn-glass" id="printBtn" type="button">PDF Banao / Share</button>
+    <button class="btn btn-glass" id="copyBtn" type="button">Copy Bill</button>
+    <button class="btn btn-glass" id="printBtn" type="button" style="grid-column:1/-1">PDF Banao / Share</button>
   </div>
   <p class="note no-print" id="pdfMsg" role="status">PDF dabane par SG SURAT ESTIMATE / ORDER format ki PDF banegi — iPhone par share/save ka option khulega.</p>
   <button class="btn btn-glass no-print" id="clearBtn" type="button" style="margin-top:10px">Naya Bill (sab saaf karo)</button>
@@ -464,22 +465,42 @@ function renderBill(){
     $("remark").value=c.remark||"";$("particular").value=c.particular||"";
     render();window.scrollTo({top:0,behavior:"smooth"});
   });
-  const lines=["*Sudarshan Glass Centre*","Estimate No: "+$("billNo").value+
-    (date?" · "+date.split("-").reverse().join("/"):"")+(party?"\nParty: "+party:""),""];
-  items.forEach((c,i)=>{
-    lines.push((i+1)+". "+(c.remark?c.remark+" - ":"")+(c.particular||c.label)+(c.tough&&!c.particular?" (Toughened)":""));
-    lines.push("   Size "+c.w+"×"+c.h+" inch · "+c.qty+" pcs · "+num(c.area)+" sqft × ₹"+c.rate+" = "+inr(c.glassAmt));
-    if(c.fixed)lines.push("   Bend/fixed charge = "+inr(c.fixed));
-    if(c.crystal)lines.push("   Crystal Dhar "+num(c.rft)+" RFT × ₹"+CRYSTAL+" = "+inr(c.crystalAmt));
-    if(c.pel)lines.push("   Pel Dhar "+num(c.rft)+" RFT × ₹"+PEL+" = "+inr(c.pelAmt));
-    if(c.other)lines.push("   Other = "+inr(c.other));
-    lines.push("   Item Total: "+inr(c.total));
-  });
-  lines.push("","*Grand Total: "+inr(grand)+"*","","Sudarshan Glass Centre · Since 1996");
   const phone=$("phone").value.replace(/\D/g,"");
   const to=phone.length===10?"91"+phone:(phone.length>10?phone:"");
-  $("waShare").href="https://wa.me/"+to+"?text="+encodeURIComponent(lines.join("\n"));
+  $("waShare").href="https://wa.me/"+to+"?text="+encodeURIComponent(billText());
 }
+function billText(){
+  const party=$("party").value.trim(),date=$("billDate").value;
+  const grand=items.reduce((s,c)=>s+c.total,0);
+  const lines=["*SG SURAT - Estimate / Order*",
+    "No: "+$("billNo").value+(date?" | "+date.split("-").reverse().join("/"):"")+(party?" | "+party:"")];
+  items.forEach((c,i)=>{
+    const extra=(c.crystalAmt||0)+(c.pelAmt||0)+(c.fixed||0)+(c.other||0);
+    lines.push((i+1)+". "+(c.remark?c.remark+" - ":"")+(c.particular||c.label)+(c.tough&&!c.particular?" (Toughened)":""));
+    lines.push(c.w+"x"+c.h+" inch x "+c.qty+" pcs | "+num(c.area)+" sqft x Rs."+c.rate+" = "+inr(c.glassAmt)+
+      (extra?" + Extra "+inr(extra):"")+" = *"+inr(c.total)+"*");
+  });
+  lines.push("*Grand Total: "+inr(grand)+"*","Sudarshan Glass Centre - Since 1996");
+  return lines.join("\n");
+}
+$("copyBtn").onclick=async()=>{
+  const msg=$("pdfMsg");
+  if(!items.length){alert("Pehle bill mein item add karo, fir Copy karo.");return}
+  const text=billText();
+  try{
+    if(navigator.clipboard&&navigator.clipboard.writeText)await navigator.clipboard.writeText(text);
+    else throw new Error("clipboard unavailable");
+  }catch(e){
+    const ta=document.createElement("textarea");
+    ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.focus();ta.select();ta.setSelectionRange(0,text.length);
+    const ok=document.execCommand&&document.execCommand("copy");ta.remove();
+    if(!ok){msg.textContent="Copy nahi hua - WhatsApp Bhejo button use karo.";return}
+  }
+  $("copyBtn").textContent="✓ Copied";
+  msg.textContent="✓ Bill copy ho gaya - WhatsApp mein paste kar do.";
+  setTimeout(()=>{$("copyBtn").textContent="Copy Bill"},2200);
+};
 function save(){
   try{localStorage.setItem("sg-calc",JSON.stringify({items,party:$("party").value,phone:$("phone").value,billNo:$("billNo").value,haste:$("haste").value}))}catch(e){}
 }
