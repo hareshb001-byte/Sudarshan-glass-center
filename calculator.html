@@ -586,11 +586,13 @@ function glassTint(label){
   return{fill:"0.88 0.93 0.96",edge:"0.45 0.58 0.70",shine:"1 1 1"};
 }
 async function buildBillPdf(){
-  /* ESTIMATE / ORDER format — landscape, royal blue dark + black premium */
+  /* ESTIMATE / ORDER format — landscape, website navy + white + silver theme */
   const W=842,H=595,M=30,CW=W-2*M;
-  /* Professional theme: deep navy + slate ink + silver lines on white */
-  const ROYAL="0.04 0.12 0.30",ROYAL2="0.10 0.28 0.58",ROYAL_DARK="0.03 0.09 0.24",
-        SILVER="0.78 0.84 0.92",INK="0.08 0.11 0.16",GREY="0.36 0.42 0.52",LIGHT="0.94 0.96 0.98",LINE="0.78 0.83 0.90";
+  /* Website theme exact: navy #050f22, navy2 #0a1c3a, navy3 #10294f,
+     white #ffffff, cream #f4f6f9, silver #c3cedd, silver2 #8fa1b8 */
+  const NAVY="0.020 0.059 0.133",NAVY2="0.039 0.110 0.227",NAVY3="0.063 0.161 0.310",
+        WHITE="1 1 1",CREAM="0.957 0.965 0.976",SILVER="0.765 0.808 0.867",
+        SILVER2="0.561 0.631 0.722",LINE="0.918 0.933 0.953";
   const logo=await loadLogoJpeg();
   const pages=[];let ops=null,y=0,pageNo=0;
   const party=$("party").value.trim(),date=$("billDate").value,phone=$("phone").value.trim(),haste=$("haste").value.trim();
@@ -623,44 +625,45 @@ async function buildBillPdf(){
     else txt(str,colX[i]+4,yy,size,bold,rgb);
   }
   function tableHead(){
-    rect(M,y-4,CW,20,ROYAL_DARK,null);
-    rect(M,y-7,CW,3,ROYAL2,null);
+    rect(M,y-4,CW,20,NAVY,null);
+    rect(M,y-7,CW,3,SILVER,null);
     COLS.forEach((c,i)=>{
-      if(c[2]==="r")txtRight(c[0],colX[i]+c[1]-4,y+3,8,true,"1 1 1");
-      else txt(c[0],colX[i]+4,y+3,8,true,"1 1 1");
+      if(c[2]==="r")txtRight(c[0],colX[i]+c[1]-4,y+3,8,true,WHITE);
+      else txt(c[0],colX[i]+4,y+3,8,true,WHITE);
     });
     y-=4;
   }
   function header(first){
     pageNo++;
+    rect(0,0,W,H,WHITE,null);
     if(first){
-      rect(0,H-10,W,10,ROYAL_DARK,null);rect(0,H-14,W,4,ROYAL2,null);rect(0,0,W,8,ROYAL_DARK,null);rect(0,8,W,3,ROYAL2,null);
+      rect(0,H-10,W,10,NAVY,null);rect(0,H-14,W,4,NAVY3,null);rect(0,0,W,8,NAVY,null);rect(0,8,W,3,NAVY3,null);
       if(logo){const cx=M+31,cy=H-54,r=29,k=0.5523*r;
         ops.push("q "+cx+" "+(cy+r)+" m "+(cx+k)+" "+(cy+r)+" "+(cx+r)+" "+(cy+k)+" "+(cx+r)+" "+cy+" c "+(cx+r)+" "+(cy-k)+" "+(cx+k)+" "+(cy-r)+" "+cx+" "+(cy-r)+" c "+(cx-k)+" "+(cy-r)+" "+(cx-r)+" "+(cy-k)+" "+(cx-r)+" "+cy+" c "+(cx-r)+" "+(cy+k)+" "+(cx-k)+" "+(cy+r)+" "+cx+" "+(cy+r)+" c W n 62 0 0 62 "+(cx-31)+" "+(cy-31)+" cm /Im1 Do Q");
         ops.push(SILVER+" RG 1.2 w "+cx+" "+(cy+r)+" m "+(cx+k)+" "+(cy+r)+" "+(cx+r)+" "+(cy+k)+" "+(cx+r)+" "+cy+" c "+(cx+r)+" "+(cy-k)+" "+(cx+k)+" "+(cy-r)+" "+cx+" "+(cy-r)+" c "+(cx-k)+" "+(cy-r)+" "+(cx-r)+" "+(cy-k)+" "+(cx-r)+" "+cy+" c "+(cx-r)+" "+(cy+k)+" "+(cx-k)+" "+(cy+r)+" "+cx+" "+(cy+r)+" c S");}
-      txtCenter("ESTIMATE / ORDER",W/2,H-58,27,true,ROYAL);
-      line(W/2-118,H-70,W/2+118,H-70,SILVER,1.4);line(W/2-118,H-73,W/2+118,H-73,ROYAL2,0.7);
+      txtCenter("ESTIMATE / ORDER",W/2,H-58,27,true,NAVY2);
+      line(W/2-118,H-70,W/2+118,H-70,SILVER,1.4);line(W/2-118,H-73,W/2+118,H-73,SILVER2,0.7);
       y=H-88;
       /* M/s + Date/Mobile/Haste box */
       const boxH=48,rx=M+CW-250;
-      rect(M,y-boxH,CW,boxH,null,LINE,0.9);
-      rect(M,y-boxH,44,boxH,ROYAL_DARK,null);
-      txt("M/s.",M+8,y-19,10,true,"1 1 1");
-      pdfWrap(party||"",52).slice(0,2).forEach((l,i)=>txt(l,M+54,y-19-i*14,12,true,INK));
-      txt("Estimate No: "+$("billNo").value,M+54,y-39,9,false,GREY);
+      rect(M,y-boxH,CW,boxH,CREAM,LINE,0.9);
+      rect(M,y-boxH,44,boxH,NAVY,null);
+      txt("M/s.",M+8,y-19,10,true,WHITE);
+      pdfWrap(party||"",52).slice(0,2).forEach((l,i)=>txt(l,M+54,y-19-i*14,12,true,NAVY));
+      txt("Estimate No: "+$("billNo").value,M+54,y-39,9,false,SILVER2);
       line(rx,y,rx,y-boxH,LINE,0.9);
       const meta=[["Date:",dateTxt],["Mobile:",phone],["Haste:",haste]];
       meta.forEach(([k2,v],i)=>{
         const my=y-i*16;
-        rect(rx,my-16,74,16,ROYAL_DARK,null);
-        txt(k2,rx+8,my-12,9.5,true,"1 1 1");
-        txt(v||"",rx+82,my-12,10,true,INK);
+        rect(rx,my-16,74,16,NAVY,null);
+        txt(k2,rx+8,my-12,9.5,true,WHITE);
+        txt(v||"",rx+82,my-12,10,true,NAVY);
         if(i<2)line(rx,my-16,W-M,my-16,LINE,0.7);
       });
       y-=boxH+12;
     }else{
-      txt("ESTIMATE / ORDER (continued)",M,H-38,16,true,ROYAL);
-      txtRight("Estimate No: "+$("billNo").value,W-M,H-36,9,false,GREY);
+      txt("ESTIMATE / ORDER (continued)",M,H-38,16,true,NAVY2);
+      txtRight("Estimate No: "+$("billNo").value,W-M,H-36,9,false,SILVER2);
       y=H-68;
     }
     tableHead();
@@ -672,7 +675,7 @@ async function buildBillPdf(){
   function row(cells,rowH,boldPart){
     ensure(rowH+2);
     const top=y;
-    if(shade)rect(M,top-rowH,CW,rowH,LIGHT,null);
+    if(shade)rect(M,top-rowH,CW,rowH,CREAM,null);
     shade=!shade;
     /* vertical lines */
     colX.forEach(x=>line(x,top,x,top-rowH,LINE,0.6));
@@ -681,7 +684,7 @@ async function buildBillPdf(){
     cells.forEach((v,i)=>{
       if(v===""||v==null)return;
       const lines=Array.isArray(v)?v:[v];
-      lines.forEach((l,li)=>cell(l,i,top-15-li*11,9,boldPart&&i===(hasRemark?1:0),INK));
+      lines.forEach((l,li)=>cell(l,i,top-15-li*11,9,boldPart&&i===(hasRemark?1:0),NAVY));
     });
     y=top-rowH;
   }
@@ -701,27 +704,27 @@ async function buildBillPdf(){
   });
   /* TOTAL row */
   ensure(24);
-  rect(M,y-24,CW,24,ROYAL_DARK,null);
-  rect(M,y-27,CW,3,ROYAL2,null);
+  rect(M,y-24,CW,24,NAVY,null);
+  rect(M,y-27,CW,3,SILVER,null);
   txtRight("GRAND TOTAL:  ",W-M-96,y-16,10,true,SILVER);
-  txtRight(f2(grand),W-M-6,y-16,12,true,"1 1 1");
+  txtRight(f2(grand),W-M-6,y-16,12,true,WHITE);
   y-=24;
   /* Terms exact + signature */
   ensure(104);
   y-=14;
-  rect(M,y-80,520,86,LIGHT,LINE,0.8);
-  txt("Terms:",M+12,y,9,true,ROYAL2);y-=14;
+  rect(M,y-80,520,86,CREAM,LINE,0.8);
+  txt("Terms:",M+12,y,9,true,NAVY3);y-=14;
   ["Labour & Delivery Charge Will Be Extra",
    "50% Payment against Order and 50% Before delivery",
    "No Guarantee On Mirror",
    "We are not responsible for any loss or damage during transit [ Scratches & chipping ]",
    "This quote is Valid for 7 days Approval Rate."
-  ].forEach(l=>{txt(l,M+12,y,9,false,INK);y-=13});
-  line(W-M-150,y+38,W-M,y+38,GREY,0.9);txtRight("Authorised Sig.",W-M,y+24,9.5,false,INK);
+  ].forEach(l=>{txt(l,M+12,y,9,false,NAVY);y-=13});
+  line(W-M-150,y+38,W-M,y+38,SILVER2,0.9);txtRight("Authorised Sig.",W-M,y+24,9.5,false,NAVY);
   pages.forEach((pg,pi)=>{
     const keep=ops;ops=pg;
     line(M,36,W-M,36,LINE,0.7);
-    txtRight("Page "+(pi+1)+" / "+pages.length,W-M,25,8,false,GREY);
+    txtRight("Page "+(pi+1)+" / "+pages.length,W-M,25,8,false,SILVER2);
     ops=keep;
   });
   /* PDF jodo — logo JPEG binary ke saath byte-accurate offsets */
