@@ -179,15 +179,6 @@ details.card[open] summary::after{content:'–'}
     <div><label for="remark">Remark (jaise HOME THEATRE / MASTER)</label><input id="remark" type="text" placeholder="Room / jagah ka naam"></div>
     <div><label for="particular">Particular (khali = glass naam)</label><input id="particular" type="text" placeholder="Jaise CLEAR TUFFEN GLASS"></div>
   </div>
-  <label>Profile / Shutter extra line (ho toh — estimate mein alag line banegi)</label>
-  <div class="row">
-    <div><label for="extraLabel">Profile naam</label><input id="extraLabel" type="text" placeholder="Jaise 16X45 PROFILE"></div>
-    <div><label for="extraRate">Profile rate ₹/sqft</label><input id="extraRate" type="number" inputmode="decimal" min="0" placeholder="700"></div>
-  </div>
-  <div class="row">
-    <div><label for="extraQty">Profile qty</label><input id="extraQty" type="number" inputmode="numeric" min="0" placeholder="Glass qty jitna"></div>
-    <div><label for="extraSqft">Profile sqft (khali = glass area)</label><input id="extraSqft" type="number" inputmode="decimal" min="0" placeholder="Auto"></div>
-  </div>
   <label for="other">Other charge ₹ (ho toh)</label>
   <input id="other" type="number" inputmode="decimal" min="0" placeholder="0">
 </section>
@@ -403,18 +394,12 @@ function current(){
   const crystalAmt=$("crystal").checked?rft*CRYSTAL:0;
   const pelAmt=$("pel").checked?rft*PEL:0;
   const other=parseFloat($("other").value)||0;
-  const extraLabel=$("extraLabel").value.trim();
-  const extraRate=parseFloat($("extraRate").value)||0;
-  const extraQty=parseInt($("extraQty").value)||qty;
-  const extraSqftIn=parseFloat($("extraSqft").value);
-  const extraSqft=isFinite(extraSqftIn)&&extraSqftIn>0?extraSqftIn:area;
-  const extraAmt=(extraLabel&&extraRate>0)?extraSqft*extraRate:0;
   return{label:o.dataset.label,remark:$("remark").value.trim(),particular:$("particular").value.trim(),
-    extraLabel,extraRate,extraQty,extraSqft,extraAmt,tough:tough&&toughRate!=null,rate,custom:isFinite(custom)&&custom>0,
+tough:tough&&toughRate!=null,rate,custom:isFinite(custom)&&custom>0,
     normal,toughRate,fixedPerPc:+o.dataset.fixed||0,note:o.dataset.note,
     w,h,qty,wf,hf,areaPc,area,perim,rft,glassAmt,fixed,crystalAmt,pelAmt,other,
     crystal:$("crystal").checked,pel:$("pel").checked,
-    total:glassAmt+fixed+crystalAmt+pelAmt+other+extraAmt};
+    total:glassAmt+fixed+crystalAmt+pelAmt+other};
 }
 function render(){
   const c=current();
@@ -437,7 +422,6 @@ function render(){
   if(c.crystal)rows.push(["Crystal Dhar "+num(c.rft)+" RFT × ₹"+CRYSTAL,inr(c.crystalAmt)]);
   if(c.pel)rows.push(["Pel Dhar "+num(c.rft)+" RFT × ₹"+PEL,inr(c.pelAmt)]);
   if(c.other)rows.push(["Other charge",inr(c.other)]);
-  if(c.extraAmt)rows.push([c.extraLabel+" "+num(c.extraSqft)+" sqft × ₹"+c.extraRate,inr(c.extraAmt)]);
   $("preview").innerHTML=rows.map(r=>"<div><span>"+r[0]+"</span><span>"+r[1]+"</span></div>").join("")+
     '<div class="tot"><span>Total</span><span>'+inr(c.total)+"</span></div>";
   $("addBtn").textContent=editIdx>=0?"✓ Item Update Karo":"+ Bill Mein Add Karo";
@@ -462,7 +446,6 @@ function renderBill(){
     (c.crystal?"<br>Crystal Dhar "+num(c.rft)+" RFT × ₹"+CRYSTAL+" = "+inr(c.crystalAmt):"")+
     (c.pel?"<br>Pel Dhar "+num(c.rft)+" RFT × ₹"+PEL+" = "+inr(c.pelAmt):"")+
     (c.other?"<br>Other "+inr(c.other):"")+
-    (c.extraAmt?"<br>"+c.extraLabel+" · "+c.extraQty+" qty · "+num(c.extraSqft)+" sqft × ₹"+c.extraRate+" = "+inr(c.extraAmt):"")+
     '<div class="acts no-print"><button type="button" data-edit="'+i+'">Edit</button>'+
     '<button type="button" data-del="'+i+'">Delete</button></div></div>'+
     '<div class="amt">'+inr(c.total)+"</div></div>"
@@ -479,8 +462,6 @@ function renderBill(){
     $("w").value=c.w;$("h").value=c.h;$("qty").value=c.qty;
     $("crystal").checked=c.crystal;$("pel").checked=c.pel;$("other").value=c.other||"";
     $("remark").value=c.remark||"";$("particular").value=c.particular||"";
-    $("extraLabel").value=c.extraLabel||"";$("extraRate").value=c.extraRate||"";
-    $("extraQty").value=c.extraQty||"";$("extraSqft").value=c.extraAmt?c.extraSqft:"";
     render();window.scrollTo({top:0,behavior:"smooth"});
   });
   const lines=["*Sudarshan Glass Centre*","Estimate No: "+$("billNo").value+
@@ -492,7 +473,6 @@ function renderBill(){
     if(c.crystal)lines.push("   Crystal Dhar "+num(c.rft)+" RFT × ₹"+CRYSTAL+" = "+inr(c.crystalAmt));
     if(c.pel)lines.push("   Pel Dhar "+num(c.rft)+" RFT × ₹"+PEL+" = "+inr(c.pelAmt));
     if(c.other)lines.push("   Other = "+inr(c.other));
-    if(c.extraAmt)lines.push("   "+c.extraLabel+" "+num(c.extraSqft)+" sqft × ₹"+c.extraRate+" = "+inr(c.extraAmt));
     lines.push("   Item Total: "+inr(c.total));
   });
   lines.push("","*Grand Total: "+inr(grand)+"*","","Sudarshan Glass Centre · Since 1996");
@@ -520,7 +500,7 @@ $("quick").addEventListener("input",e=>{
   if(!m&&/^\d{6}$/.test(v))m=[v,v.slice(0,3),v.slice(3)];
   if(m){$("w").value=+m[1];$("h").value=+m[2];render()}
 });
-["glass","customRate","w","h","qty","crystal","pel","other","remark","particular","extraLabel","extraRate","extraQty","extraSqft","party","phone","billNo","billDate","haste"]
+["glass","customRate","w","h","qty","crystal","pel","other","remark","particular","party","phone","billNo","billDate","haste"]
   .forEach(id=>$(id).addEventListener("input",()=>{save();render()}));
 /* ---- PDF bill (iPhone Safari ke liye: window.print par nirbhar nahi) ----
    Asli PDF file phone par hi banti hai, fir Share sheet / download khulta hai.
@@ -688,11 +668,6 @@ async function buildBillPdf(){
     const rowH=Math.max(19,Math.max(remarkLines.length,partLines.length)*11+7);
     row([remarkLines,partLines,f2(c.w),f2(c.h),String(c.qty),f2(c.crystal||c.pel?c.rft:0),f2(c.area),
       f2(c.rate),eRateTxt,f2(c.glassAmt),f2(eAmt),f2(mainTotal)],rowH,true);
-    if(c.extraAmt){
-      const exLines=pdfWrap(c.extraLabel.toUpperCase(),34).slice(0,2);
-      row(["",exLines,"","",String(c.extraQty||c.qty),f2(0),f2(c.extraSqft),
-        f2(c.extraRate),"0.00",f2(c.extraAmt),f2(0),f2(c.extraAmt)],Math.max(19,exLines.length*11+7),false);
-    }
   });
   /* TOTAL row */
   ensure(24);
@@ -798,7 +773,7 @@ const _now=new Date();$("billDate").value=_now.getFullYear()+"-"+String(_now.get
 $("billNo").value=newBillNo();
 try{
   const s=JSON.parse(localStorage.getItem("sg-calc")||"null");
-  if(s){items=s.items||[];$("party").value=s.party||"";$("phone").value=s.phone||"";if(s.billNo)$("billNo").value=s.billNo;$("haste").value=s.haste||""}
+  if(s){items=(s.items||[]).map(c=>{if(c.extraAmt){c.total-=c.extraAmt;delete c.extraAmt;delete c.extraLabel;delete c.extraRate;delete c.extraQty;delete c.extraSqft}return c});$("party").value=s.party||"";$("phone").value=s.phone||"";if(s.billNo)$("billNo").value=s.billNo;$("haste").value=s.haste||""}
 }catch(e){}
 render();
 
