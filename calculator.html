@@ -631,7 +631,7 @@ async function buildBillPdf(){
     pageNo++;
     if(first){
       rect(0,H-10,W,10,ROYAL_DARK,null);rect(0,H-14,W,4,ROYAL2,null);rect(0,0,W,8,ROYAL_DARK,null);rect(0,8,W,3,ROYAL2,null);
-      txtCenter("E S T I M A T E  /  O R D E R",W/2,H-56,20,true,ROYAL);
+      txtCenter("E S T I M A T E  /  O R D E R",W/2,H-60,32,true,ROYAL);
       y=H-92;
       /* M/s + Date/Mobile/Haste box */
       const boxH=54,rx=M+CW-250;
@@ -651,7 +651,7 @@ async function buildBillPdf(){
       });
       y-=boxH+16;
     }else{
-      txt("ESTIMATE / ORDER (continued)",M,H-36,11,true,ROYAL);
+      txt("ESTIMATE / ORDER (continued)",M,H-38,16,true,ROYAL);
       txtRight("Estimate No: "+$("billNo").value,W-M,H-36,9,false,GREY);
       y=H-68;
     }
