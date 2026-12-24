@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sudarshan Glass Centre — Design Catalog</title>
+<meta name="description" content="Sudarshan Glass Centre design catalog — doors, partitions, mirrors, wardrobes, shower cabins, mandir doors and more.">
+<style>
+:root{--gold:#d4af37;--gold2:#f3d27a;--cream:#fff6dd;--bg:#0b0b0d;--card:#16161a;--line:#2a2a30;--mut:#b8b3a4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--cream);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+a{color:inherit;text-decoration:none}
+.hero{position:relative;min-height:54vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:28px 18px 34px;background:center/cover no-repeat}
+.hero::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.25) 40%,rgba(11,11,13,.96))}
+.hero>*{position:relative}
+.logo{width:88px;height:88px;border-radius:50%;border:3px solid var(--gold);object-fit:cover;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.6)}
+.hero h1{font-family:Georgia,'Times New Roman',serif;font-size:27px;letter-spacing:.02em;line-height:1.15;margin-top:14px;color:var(--gold2);text-shadow:0 2px 14px rgba(0,0,0,.8)}
+.hero h1 em{display:block;font-size:31px;color:var(--cream)}
+.hero p{color:var(--mut);margin:8px 0 16px;font-size:13.5px;line-height:1.5}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.btn{padding:10px 18px;border-radius:999px;font-weight:700;font-size:13.5px}
+.btn-gold{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405}
+.btn-wa{background:#22c55e;color:#04150a}
+section{padding:26px 14px 6px;max-width:1100px;margin:0 auto}
+h2{font-family:Georgia,serif;color:var(--gold2);font-size:20px;letter-spacing:.02em;text-align:center}
+.sub{text-align:center;color:var(--mut);font-size:13px;margin:4px 0 16px}
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;text-align:center;padding-bottom:10px}
+.cat img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.cat b{display:block;font-size:12.5px;line-height:1.3;min-height:32px;margin-top:8px;padding:0 4px;overflow-wrap:break-word}
+.cat span{font-size:11px;color:var(--mut)}
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(11,11,13,.94);backdrop-filter:blur(8px);padding:10px 14px;border-bottom:1px solid var(--line)}
+.toolbar input{width:100%;padding:11px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--cream);font-size:15px;outline:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:13px;cursor:pointer}
+.chip.on{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405;font-weight:700;border-color:transparent}
+.gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:16px 14px 30px;max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block}
+.card .t{padding:10px 12px}
+.card b{font-size:14px;display:block}
+.card span{font-size:12px;color:var(--gold)}
+@media(min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}.catgrid{grid-template-columns:repeat(6,1fr)}}
+.empty{text-align:center;color:var(--mut);padding:40px 0;grid-column:1/-1}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.94);display:none;overflow-y:auto}
+.lightbox.open{display:block}
+.lb-in{max-width:720px;margin:0 auto;padding:14px}
+.lb-in img{width:100%;border-radius:16px;display:block}
+.lb-in h3{font-size:18px;font-family:Georgia,serif;margin:16px 0 4px}
+.lb-in .c{color:var(--gold);font-size:12.5px;margin-bottom:16px}
+.lb-wa{display:block;text-align:center;background:#22c55e;color:#04150a;font-weight:800;font-size:14px;padding:12px;border-radius:999px}
+.lb-x{position:fixed;top:12px;right:12px;z-index:51;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(20,20,24,.9);color:#fff;font-size:20px;cursor:pointer}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:26px 16px 90px;border-top:1px solid var(--line)}
+.wa-float{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;background:#22c55e;color:#04150a;font-weight:800;font-size:13px;padding:9px 14px;border-radius:999px;border:1px solid rgba(212,175,55,.65);box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.wa-float svg{width:16px;height:16px;flex:0 0 auto}
+
+/* Architect-grade light animation */
+@keyframes heroIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.hero>*{animation:heroIn .7s ease both}.hero h1{animation-delay:.08s}.hero p{animation-delay:.16s}.hero .btns{animation-delay:.24s}
+.cat,.card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;position:relative}
+.cat::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(243,210,122,.18) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease;pointer-events:none}
+.cat:hover::after,.cat:active::after{transform:translateX(120%)}
+.cat:hover,.card:hover{transform:translateY(-3px);border-color:rgba(212,175,55,.55);box-shadow:0 10px 26px rgba(0,0,0,.45)}
+.cat:active,.card:active,.chip:active,.btn:active{transform:scale(.98)}
+.reveal{opacity:0}.reveal.in{animation:riseIn .55s ease both}
+#gallery{transition:opacity .18s ease}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="logo" data-img="images/logo.jpg" alt="Sudarshan Glass Centre logo">
+  <h1>Sudarshan <em>Glass Centre</em></h1>
+  <p>Premium glass &amp; interior designs — apne ghar ke liye best design chunein</p>
+  <div class="btns">
+    <a class="btn btn-gold" href="#categories">Designs Dekho</a>
+    <a class="btn btn-wa" href="https://wa.me/918160177624?text=Namaste%2C%20mujhe%20Sudarshan%20Glass%20Centre%20ke%20designs%20ke%20baare%20mein%20jaankari%20chahiye" target="_blank" rel="noopener">WhatsApp Karo</a>
+  </div>
+</header>
+
+<section id="categories">
+  <h2>Shop By Categories</h2>
+  <p class="sub">Categories Dekho — photo par tap karo, usi category ke designs khul jayenge</p>
+  <div class="catgrid" id="catgrid"></div>
+</section>
+
+<div class="toolbar">
+  <input id="search" type="search" placeholder="Design search karo...">
+  <div class="chips" id="chips"></div>
+</div>
+
+<main class="gallery" id="gallery"></main>
+
+<footer>
+  <p><b style="color:var(--gold2)">Sudarshan Glass Centre</b></p>
+  <p style="margin-top:6px">Design pasand aaye toh WhatsApp par baat karo — hum aapke ghar ke hisaab se best option denge.</p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/918160177624?text=Namaste%2C%20mujhe%20Sudarshan%20Glass%20Centre%20ke%20designs%20ke%20baare%20mein%20jaankari%20chahiye" target="_blank" rel="noopener" aria-label="WhatsApp par baat karo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp Karo</a>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-x" id="lbClose" aria-label="Band karo">&times;</button>
+  <div class="lb-in">
+    <img id="lbImg" alt="">
+    <h3 id="lbName"></h3>
+    <p class="c" id="lbCat"></p>
+    <a class="lb-wa" id="lbWa" href="#" target="_blank" rel="noopener">Isi Design Par Baat Karo</a>
+  </div>
+</div>
+
+<script>
+let DATA={categories:[],designs:[]};
+const WA = "918160177624";
+let activeCat = "Sab";
+const catgrid = document.getElementById('catgrid');
+const chips = document.getElementById('chips');
+const gallery = document.getElementById('gallery');
+const search = document.getElementById('search');
+
+function initCats(){catgrid.innerHTML='';DATA.categories.forEach(c => {
+  const el = document.createElement('div');
+  el.className = 'cat reveal';
+  el.innerHTML = `<img loading="lazy" data-img="${c.cover}" alt="${c.name}"><b>${c.name}</b><span>${c.count} designs</span>`;
+  el.onclick = () => { setCat(c.name); document.querySelector('.toolbar').scrollIntoView({behavior:'smooth'}); };
+  catgrid.appendChild(el);
+});}
+
+function renderChips(){
+  chips.innerHTML = '';
+  ["Sab", ...DATA.categories.map(c => c.name)].forEach(name => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (name === activeCat ? ' on' : '');
+    b.textContent = name;
+    b.onclick = () => setCat(name);
+    chips.appendChild(b);
+  });
+}
+function setCat(name){ activeCat = name; renderChips(); renderGallery(); }
+function renderGallery(){
+  const q = search.value.trim().toLowerCase();
+  const list = DATA.designs.filter(d =>
+    (activeCat === "Sab" || d.category === activeCat) &&
+    (!q || (d.name + ' ' + d.category).toLowerCase().includes(q)));
+  gallery.innerHTML = list.length ? '' : '<p class="empty">Koi design nahi mila. Dusra naam try karo.</p>';
+  list.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'card reveal';
+    el.innerHTML = `<img loading="lazy" data-img="${d.img}" alt="${d.name}"><div class="t"><b>${d.name}</b><span>${d.category}</span></div>`;
+    el.onclick = () => openLb(d);
+    gallery.appendChild(el);
+  });
+}
+search.addEventListener('input', renderGallery);
+
+const lb = document.getElementById('lightbox');
+function openLb(d){
+  loadImg(document.getElementById('lbImg'),d.img);
+  document.getElementById('lbImg').alt = d.name;
+  document.getElementById('lbName').textContent = d.name;
+  document.getElementById('lbCat').textContent = d.category;
+  document.getElementById('lbWa').href = `https://wa.me/${WA}?text=${encodeURIComponent('Namaste, mujhe ye design pasand aaya: ' + d.name + ' (' + d.category + '). Iske baare mein jaankari chahiye.')}`;
+  lb.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLb(){ lb.classList.remove('open'); document.body.style.overflow = ''; }
+document.getElementById('lbClose').onclick = closeLb;
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+
+const io=('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)?new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){e.target.style.animationDelay=Math.min(i*45,270)+'ms';e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.08}):null;
+function watchReveal(){document.querySelectorAll('.reveal:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'));}
+const _rg=renderGallery;renderGallery=function(){gallery.style.opacity='0';setTimeout(()=>{_rg();watchReveal();gallery.style.opacity='1';},90);};
+fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{DATA=d;initCats();renderChips();renderGallery();watchReveal();}).catch(()=>{gallery.innerHTML='<p class="empty">Designs load nahi hue. Page refresh karo.</p>';});
+
+const imgCache={};
+async function imgUrl(p){if(imgCache[p])return imgCache[p];try{const r=await fetch(p+'.txt');if(r.ok){const t=(await r.text()).trim();return imgCache[p]='data:image/jpeg;base64,'+t;}}catch(e){}return imgCache[p]=p;}
+async function loadImg(el,p){el.src=await imgUrl(p);}
+function hydrate(scope){(scope||document).querySelectorAll('img[data-img]:not([data-done])').forEach(el=>{el.dataset.done=1;loadImg(el,el.dataset.img);});}
+imgUrl('images/hero.jpg').then(u=>{document.querySelector('.hero').style.backgroundImage=`url(${u})`;});
+hydrate();
+const mo=new MutationObserver(()=>hydrate());mo.observe(document.body,{childList:true,subtree:true});
+</script>
+</body>
+</html>
