@@ -114,8 +114,9 @@ h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;color:var(--whit
 .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;padding:16px 16px 34px;max-width:1120px;margin:0 auto;transition:opacity .2s ease,transform .2s ease}
 .gallery.fading{opacity:0;transform:translateY(8px)}
 .card{position:relative;border-radius:20px;overflow:hidden;cursor:pointer;border:1px solid rgba(255,255,255,.16);background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03) 48%,rgba(16,41,79,.35));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 16px 38px rgba(1,7,18,.48);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.card:hover img,.card:active img{transform:scale(1.05)}
+.card img,.card video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1);background:#081a38}
+.card .vid-badge{position:absolute;top:10px;right:10px;z-index:2;padding:5px 10px;border-radius:999px;background:rgba(6,20,44,.62);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
+.card:hover img,.card:active img,.card:hover video{transform:scale(1.05)}
 .card::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.15) 50%,transparent 60%);transform:translateX(-130%);transition:transform .85s ease;pointer-events:none}
 .card:hover::after,.card:active::after{transform:translateX(130%)}
 .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.48);box-shadow:0 24px 50px rgba(1,7,18,.58)}
@@ -136,7 +137,8 @@ h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;color:var(--whit
 @keyframes lbIn{from{opacity:0}to{opacity:1}}
 .lb-in{max-width:720px;margin:0 auto;padding:18px 16px 34px;animation:lbUp .45s cubic-bezier(.2,.7,.2,1) both}
 @keyframes lbUp{from{opacity:0;transform:translateY(26px) scale(.985)}to{opacity:1;transform:none}}
-.lb-in img{width:100%;border-radius:22px;display:block;border:1px solid rgba(255,255,255,.28);box-shadow:0 30px 70px rgba(0,0,0,.65)}
+.lb-in img,.lb-in video{width:100%;border-radius:22px;display:block;border:1px solid rgba(255,255,255,.28);box-shadow:0 30px 70px rgba(0,0,0,.65);background:#081a38}
+.lb-in video{max-height:72vh;object-fit:contain}
 .lb-panel{margin-top:14px;padding:18px;border-radius:20px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
 .lb-in h3{font-family:'Playfair Display',Georgia,serif;font-weight:600;font-size:23px;color:var(--white);line-height:1.25}
 .lb-in .c{color:var(--silver);font-size:11px;letter-spacing:.2em;text-transform:uppercase;margin:7px 0 10px}
@@ -203,6 +205,7 @@ footer .fname{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:
   <button class="lb-x" id="lbClose" aria-label="Band karo">&times;</button>
   <div class="lb-in">
     <img id="lbImg" alt="">
+    <video id="lbVideo" controls muted loop playsinline preload="metadata" style="display:none"></video>
     <div class="lb-panel">
       <h3 id="lbName"></h3>
       <p class="c" id="lbCat"></p>
@@ -250,6 +253,9 @@ function renderChips(){
   });
 }
 function setCat(name){activeCat=name;renderChips();renderGallery(true);}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function isVideo(d){return d&&(d.mediaType==='video'||!!d.video)&&!!d.video;}
+const vidIO=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{});}else{v.pause();}});},{threshold:.35}):null;
 function renderGallery(animate){
   const build=()=>{
     const q=search.value.trim().toLowerCase();
@@ -260,9 +266,14 @@ function renderGallery(animate){
     list.forEach(d=>{
       const el=document.createElement('div');
       el.className='card reveal';
-      el.innerHTML=`<img loading="lazy" data-img="${d.img}" alt="${d.name}"><div class="t"><b>${d.name}</b><span>${d.category}</span></div>`;
+      el.innerHTML=(isVideo(d)
+        ?`<video muted loop playsinline preload="metadata" poster="${esc(d.img)}" src="${esc(d.video)}" aria-label="${esc(d.name)} video"></video><span class="vid-badge">▶ Video</span>`
+        :`<img loading="lazy" data-img="${esc(d.img)}" alt="${esc(d.name)}">`)
+        +`<div class="t"><b>${esc(d.name)}</b><span>${esc(d.category)}</span></div>`;
       el.onclick=()=>openLb(d);
       gallery.appendChild(el);
+      const v=el.querySelector('video');
+      if(v){if(vidIO)vidIO.observe(v);el.addEventListener('mouseenter',()=>v.play().catch(()=>{}));el.addEventListener('mouseleave',()=>{if(!vidIO)v.pause();});}
     });
     hydrate(gallery);watchReveal();
     gallery.classList.remove('fading');
@@ -273,15 +284,17 @@ search.addEventListener('input',()=>renderGallery(false));
 
 const lb=document.getElementById('lightbox');
 function openLb(d){
-  loadImg(document.getElementById('lbImg'),d.img);
-  document.getElementById('lbImg').alt=d.name;
+  const im=document.getElementById('lbImg'),vd=document.getElementById('lbVideo');
+  if(isVideo(d)){im.style.display='none';vd.style.display='block';vd.poster=d.img||'';if(vd.getAttribute('src')!==d.video)vd.src=d.video;vd.muted=true;vd.play().catch(()=>{});}
+  else{vd.pause();vd.removeAttribute('src');vd.load();vd.style.display='none';im.style.display='block';loadImg(im,d.img);}
+  im.alt=d.name;
   document.getElementById('lbName').textContent=d.name;
   document.getElementById('lbCat').textContent=d.category;
   document.getElementById('lbDesc').textContent=d.description||'';
   document.getElementById('lbWa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Namaste, mujhe ye design pasand aaya: '+d.name+' ('+d.category+'). Iske baare mein jaankari chahiye.')}`;
   lb.classList.add('open');document.body.style.overflow='hidden';
 }
-function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+function closeLb(){const vd=document.getElementById('lbVideo');vd.pause();lb.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('lbClose').onclick=closeLb;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});

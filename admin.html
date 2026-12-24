@@ -27,13 +27,15 @@ button{border:0;border-radius:999px;padding:14px 18px;font-weight:800;font-size:
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:left;padding:0;color:var(--cream);width:100%}
 .card img{width:100%;height:150px;object-fit:cover;display:block;background:#0a1c3a}.card .meta{padding:10px 12px 12px}.card b{display:block;color:var(--white);font-size:14px;line-height:1.35}.card span{display:block;color:var(--mut);font-size:12px;margin-top:4px}
-#editor{display:none}#editor.open{display:block}#preview{width:100%;max-height:340px;object-fit:contain;border-radius:16px;background:#0a1c3a;display:none;margin-top:8px}
+#editor{display:none}#editor.open{display:block}#preview,#previewVideo{width:100%;max-height:340px;object-fit:contain;border-radius:16px;background:#0a1c3a;display:none;margin-top:8px}
+.hint{color:var(--mut);font-size:12.5px;line-height:1.55;margin-top:6px}
+.vidtag{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:#fff;font-size:10px;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle}
 ol{color:var(--mut);font-size:14px;line-height:1.7;padding-left:20px}ol b{color:var(--white)}
 .fab{position:fixed;right:16px;bottom:18px;z-index:9;background:var(--white);color:#071631;box-shadow:0 14px 34px rgba(0,0,0,.45);padding:16px 20px}
 @media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}.card img{height:170px}}
 </style></head><body><main>
 <h1>Owner Admin Panel</h1>
-<p>Ye page sirf owner ke liye hai. Yahan naam, category, description badlo, photo add karo ya design delete karo — <b style="color:#fff">Save dabate hi customer link update ho jayega</b> (1–2 minute mein).</p>
+<p>Ye page sirf owner ke liye hai. Yahan naam, category, description badlo, photo/video add karo ya design delete karo — <b style="color:#fff">Save dabate hi customer link update ho jayega</b> (1–2 minute mein).</p>
 
 <section class="panel">
 <h2>1. GitHub Token</h2>
@@ -64,8 +66,13 @@ ol{color:var(--mut);font-size:14px;line-height:1.7;padding-left:20px}ol b{color:
 <section class="panel" id="editor">
 <h2 id="editorTitle">Design Edit Karo</h2>
 <img id="preview" alt="Design photo">
-<label>Photo (naya design: zaroori · purana: badalna ho toh chuno)</label>
+<video id="previewVideo" controls muted loop playsinline preload="metadata"></video>
+<label>Photo / Poster (naya design: photo ya video, ek zaroori · purana: badalna ho toh chuno)</label>
 <input id="photo" type="file" accept="image/*">
+<label>Video (MP4 / WebM / MOV — optional)</label>
+<input id="video" type="file" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov">
+<p class="hint">Video guide: 30–60 second ka chhota video best hai, size <b>25 MB se kam</b> rakho taaki customer link fast khule. MP4 sab phone par chalta hai; iPhone ka MOV kuch Android/Chrome par nahi chal sakta — ho sake toh MP4 bhejo. Video chunte hi poster photo apne aap video se ban jayegi (alag photo chuno toh woh poster banegi). Bada video ho toh pehle phone ki gallery/editor se trim/compress kar lo.</p>
+<div class="row" id="removeVideoRow" style="display:none"><button class="btn-glass" id="removeVideo" type="button">Video Hatao (sirf photo rakho)</button></div>
 <label>Design ka naam</label><input id="name" type="text" placeholder="Naam likho">
 <label>Category</label><select id="category"></select>
 <label>Nayi category (sirf nayi banani ho toh likho)</label><input id="newCategory" type="text" placeholder="Khali chhodo toh upar wali category">
@@ -81,7 +88,7 @@ ol{color:var(--mut);font-size:14px;line-height:1.7;padding-left:20px}ol b{color:
 <script>
 const OWNER='hareshb001-byte',REPO='Sudarshan-glass-center',BRANCH='main';
 const $=id=>document.getElementById(id),statusEl=$('status');
-let DATA={categories:[],designs:[]},editingId=null,busy=false;
+let DATA={categories:[],designs:[]},editingId=null,busy=false,removeVideoFlag=false;
 $('token').value=localStorage.getItem('sgc_github_token')||'';
 function say(t){statusEl.textContent=t;statusEl.scrollIntoView({behavior:'smooth',block:'nearest'});}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -107,7 +114,7 @@ function render(){
  const q=$('search').value.trim().toLowerCase(),cat=$('filterCat').value;
  const list=DATA.designs.filter(d=>(!cat||d.category===cat)&&(!q||(d.name+' '+d.category+' '+(d.description||'')).toLowerCase().includes(q)));
  $('count').textContent=list.length+' / '+DATA.designs.length+' designs · '+DATA.categories.length+' categories';
- $('grid').innerHTML=list.map(d=>'<button class="card" data-id="'+esc(d.id)+'"><img loading="lazy" src="'+esc(d.img)+'" alt=""><span class="meta"><b>'+esc(d.name)+'</b><span>'+esc(d.category)+'</span></span></button>').join('')||'<p>Koi design nahi mila.</p>';
+ $('grid').innerHTML=list.map(d=>'<button class="card" data-id="'+esc(d.id)+'"><img loading="lazy" src="'+esc(d.img)+'" alt=""><span class="meta"><b>'+esc(d.name)+((d.mediaType==='video'||d.video)?'<span class="vidtag">▶ Video</span>':'')+'</b><span>'+esc(d.category)+'</span></span></button>').join('')||'<p>Koi design nahi mila.</p>';
  document.querySelectorAll('.card').forEach(el=>el.onclick=()=>openEditor(el.dataset.id));
 }
 async function loadPublic(){
@@ -129,15 +136,29 @@ $('search').oninput=render;$('filterCat').onchange=render;
 function openEditor(id){
  editingId=id||null;const d=id?DATA.designs.find(x=>x.id===id):null;
  $('editorTitle').textContent=d?'Design Edit Karo':'Naya Design Add Karo';
- $('name').value=d?d.name:'';$('description').value=d?(d.description||''):'';$('newCategory').value='';$('photo').value='';
+ $('name').value=d?d.name:'';$('description').value=d?(d.description||''):'';$('newCategory').value='';$('photo').value='';$('video').value='';removeVideoFlag=false;
  if(d)$('category').value=d.category;
  $('preview').src=d?d.img:'';$('preview').style.display=d?'block':'none';
+ const pv=$('previewVideo');if(d&&d.video){pv.src=d.video;pv.poster=d.img||'';pv.style.display='block';}else{pv.pause();pv.removeAttribute('src');pv.load();pv.style.display='none';}
+ $('removeVideoRow').style.display=(d&&d.video)?'grid':'none';
  $('deleteRow').style.display=d?'grid':'none';
  $('editor').classList.add('open');$('editor').scrollIntoView({behavior:'smooth'});
 }
 $('addNew').onclick=()=>openEditor(null);$('fabAdd').onclick=()=>openEditor(null);
 $('cancel').onclick=()=>{$('editor').classList.remove('open');editingId=null;};
 $('photo').onchange=()=>{const f=$('photo').files[0];if(f){$('preview').src=URL.createObjectURL(f);$('preview').style.display='block';}};
+$('video').onchange=()=>{const f=$('video').files[0];if(!f)return;removeVideoFlag=false;const pv=$('previewVideo');pv.src=URL.createObjectURL(f);pv.style.display='block';pv.play().catch(()=>{});
+ const mb=f.size/1048576;if(mb>50)say('Video bahut bada hai ('+mb.toFixed(1)+' MB). 25 MB se kam karke bhejo — trim/compress kar lo, warna Save fail/slow hoga.');
+ else if(mb>25)say('Video '+mb.toFixed(1)+' MB hai — chalega, par customer link slow khulega. 25 MB se kam best hai.');
+ else if(/\.mov$/i.test(f.name))say('MOV video chuna hai — iPhone par chalega, kuch Android par nahi. Ho sake toh MP4 bhejo.');
+ else say('Video taiyaar hai ('+mb.toFixed(1)+' MB). Save dabao, poster apne aap ban jayega.');};
+$('removeVideo').onclick=()=>{removeVideoFlag=true;$('video').value='';const pv=$('previewVideo');pv.pause();pv.style.display='none';$('removeVideoRow').style.display='none';say('Video hat jayega Save dabane par. Sirf photo rahegi.');};
+function videoExt(file){const e=(file.name.split('.').pop()||'').toLowerCase();return ['mp4','webm','mov'].includes(e)?e:null;}
+async function posterFromVideo(file){return new Promise(resolve=>{const v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=URL.createObjectURL(file);
+ const done=buf=>{URL.revokeObjectURL(v.src);resolve(buf);};
+ v.onloadeddata=()=>{try{v.currentTime=Math.min(0.5,(v.duration||1)/2);}catch(e){done(null);}};
+ v.onseeked=()=>{try{const max=1200,sc=Math.min(1,max/Math.max(v.videoWidth,v.videoHeight));const c=document.createElement('canvas');c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(async b=>done(b?await b.arrayBuffer():null),'image/jpeg',0.85);}catch(e){done(null);}};
+ v.onerror=()=>done(null);setTimeout(()=>done(null),8000);});}
 async function photoToJpeg(file){
  try{
   const bmp=await createImageBitmap(file);const max=1600,scale=Math.min(1,max/Math.max(bmp.width,bmp.height));
@@ -151,22 +172,32 @@ async function photoToJpeg(file){
 function requireToken(){if(!$('token').value.trim()){say('Save ke liye token chahiye. Upar token daal kar Connect dabao.');window.scrollTo({top:0,behavior:'smooth'});return false;}return true;}
 $('save').onclick=async()=>{
  if(busy||!requireToken())return;
- const name=$('name').value.trim(),cat=$('newCategory').value.trim()||$('category').value,desc=$('description').value.trim(),file=$('photo').files[0];
+ const name=$('name').value.trim(),cat=$('newCategory').value.trim()||$('category').value,desc=$('description').value.trim(),file=$('photo').files[0],vfile=$('video').files[0];
  if(!name||!cat){say('Naam aur category dono chahiye.');return;}
- if(!editingId&&!file){say('Naye design ke liye photo chuno.');return;}
+ if(vfile&&!videoExt(vfile)){say('Video sirf MP4, WebM ya MOV ho sakta hai.');return;}
+ if(vfile&&vfile.size>50*1048576){say('Video 50 MB se bada hai. Trim/compress karke 25 MB se kam bhejo.');return;}
+ if(!editingId&&!file&&!vfile){say('Naye design ke liye photo ya video chuno.');return;}
  busy=true;$('save').disabled=true;
  try{
-  let imgPath=null;
-  if(file){say('1/3 Photo GitHub par ja rahi hai...');const p=await photoToJpeg(file);
-   imgPath='images/'+slug(cat)+'/owner-'+Date.now()+'.'+p.ext;
+  let imgPath=null,videoPath=null;const stamp=Date.now();
+  if(vfile){say('1/4 Video GitHub par ja raha hai... bade video mein time lagega, page band mat karo.');
+   videoPath='videos/'+slug(cat)+'/owner-'+stamp+'.'+videoExt(vfile);
+   await put(videoPath,b64(await vfile.arrayBuffer()),'Admin: design video '+name);}
+  if(file){say('2/4 Photo/poster GitHub par ja raha hai...');const p=await photoToJpeg(file);
+   imgPath='images/'+slug(cat)+'/owner-'+stamp+'.'+p.ext;
    await put(imgPath,b64(p.buf),'Admin: design photo '+name);}
-  say('2/3 Latest catalog lekar change laga raha hu...');
+  else if(vfile&&!editingId){say('2/4 Video se poster ban raha hai...');const buf=await posterFromVideo(vfile);
+   if(buf){imgPath='images/'+slug(cat)+'/owner-'+stamp+'-poster.jpg';await put(imgPath,b64(buf),'Admin: video poster '+name);}
+   else imgPath='images/logo.jpg';}
+  say('3/4 Latest catalog lekar change laga raha hu...');
   const {data,sha}=await loadFromGitHub();
   if(editingId){const d=data.designs.find(x=>x.id===editingId);if(!d)throw new Error('Design nahi mila, list refresh karo.');
-   d.name=name;d.category=cat;d.description=desc;if(imgPath)d.img=imgPath;}
-  else data.designs.unshift({id:'owner-'+Date.now(),name,category:cat,img:imgPath,description:desc});
+   d.name=name;d.category=cat;d.description=desc;if(imgPath)d.img=imgPath;
+   if(videoPath){d.video=videoPath;d.mediaType='video';d.videoType=vfile.type||('video/'+videoExt(vfile));}
+   else if(removeVideoFlag){delete d.video;delete d.mediaType;delete d.videoType;}}
+  else{const nd={id:'owner-'+stamp,name,category:cat,img:imgPath,description:desc,mediaType:videoPath?'video':'image'};if(videoPath){nd.video=videoPath;nd.videoType=vfile.type||('video/'+videoExt(vfile));}data.designs.unshift(nd);}
   data.categories=categoriesFromDesigns(data.categories,data.designs);
-  say('3/3 Save ho raha hai...');
+  say('4/4 Save ho raha hai...');
   await put('data.json',b64Text(JSON.stringify(data,null,1)),'Admin: '+(editingId?'edit ':'add ')+name,sha);
   DATA=data;render();$('editor').classList.remove('open');editingId=null;
   say('Save ho gaya ✅ "'+name+'" update ho gaya.\nCustomer link par 1–2 minute mein dikhega. Total '+DATA.designs.length+' designs.');
