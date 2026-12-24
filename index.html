@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sudarshan Glass Centre — Design Catalog</title>
 <meta name="description" content="Sudarshan Glass Centre design catalog — doors, partitions, mirrors, wardrobes, shower cabins, mandir doors and more.">
+<meta name="theme-color" content="#050f22">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sudarshan Glass">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -326,6 +334,27 @@ function hydrate(scope){(scope||document).querySelectorAll('img[data-img]:not([d
 imgUrl('images/hero.jpg').then(u=>{document.getElementById('heroBg').style.backgroundImage=`url(${u})`;});
 hydrate();
 const mo=new MutationObserver(()=>hydrate());mo.observe(document.body,{childList:true,subtree:true});
+</script>
+<script>
+// PWA: service worker + install button
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.getElementById('installBtn');if(b)b.style.display='';});
+document.addEventListener('DOMContentLoaded',()=>{
+  const wrap=document.querySelector('.btns');
+  if(wrap&&!document.getElementById('installBtn')){
+    const b=document.createElement('button');b.id='installBtn';b.className='btn';b.textContent='App Install Karo';
+    b.style.cssText='display:none;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);cursor:pointer;font-family:inherit';
+    const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+    const standalone=window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+    if(isIOS&&!standalone)b.style.display='';
+    b.onclick=async()=>{
+      if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;b.style.display='none';}
+      else alert('iPhone par app lagane ke liye:\n1. Neeche Share button dabao\n2. "Add to Home Screen" chuno\n3. Add dabao\n\nSudarshan Glass ka icon home screen par aa jayega.');
+    };
+    wrap.appendChild(b);
+  }
+});
 </script>
 </body>
 </html>

@@ -1,5 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050f22">
+<link rel="manifest" href="admin-manifest.json">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="apple-touch-icon" href="icons/icon.svg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="SG Admin">
 <meta name="robots" content="noindex,nofollow"><title>Owner Admin — Sudarshan Glass Centre</title>
 <style>
 :root{--bg:#050f22;--card:rgba(255,255,255,.07);--line:rgba(195,206,221,.28);--white:#fff;--cream:#f4f6f9;--mut:#b8c7dd;--silver:#c3cedd;--red:#ff8a8a}
@@ -182,4 +190,5 @@ $('del').onclick=async()=>{
  busy=false;$('del').disabled=false;
 };
 loadPublic().then(()=>{if($('token').value.trim())$('connect').click();});
-</script></body></html>
+</script><script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script>
+</body></html>
