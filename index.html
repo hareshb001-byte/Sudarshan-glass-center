@@ -58,7 +58,7 @@ img{-webkit-user-drag:none}
 
 /* ---------- MARQUEE ---------- */
 .marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:15px 0;background:rgba(255,255,255,.03);-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.marquee-track{display:flex;width:max-content;max-width:none;animation:marq 42s linear infinite;font-family:'Playfair Display',Georgia,serif;font-size:14px;line-height:1.55;letter-spacing:.14em;text-transform:uppercase;color:#aebdd1;white-space:nowrap;will-change:transform}
+.marquee-track{display:flex;width:max-content;max-width:none;animation:marq 28s linear infinite;font-family:'Playfair Display',Georgia,serif;font-size:14px;line-height:1.55;letter-spacing:.14em;text-transform:uppercase;color:#aebdd1;white-space:nowrap;will-change:transform}
 .marquee-group{display:flex;align-items:center;gap:34px;padding-right:34px;flex:0 0 auto}
 .marquee-group span,.marquee-group i{flex:0 0 auto}
 .marquee-track i{font-style:normal;font-size:10px;color:rgba(195,206,221,.55)}
@@ -141,7 +141,7 @@ footer .fname{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:
 .wa-float{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:60;display:flex;align-items:center;gap:6px;background:rgba(31,157,99,.94);color:#fff;font-weight:700;font-size:12.5px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 30px rgba(0,0,0,.45);transition:transform .2s ease}
 .wa-float:active{transform:scale(.96)}
 .wa-float svg{width:15px;height:15px;flex:0 0 auto}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}html{scroll-behavior:auto}.marquee-track{animation:marq 28s linear infinite!important}}
 </style>
 </head>
 <body>
@@ -153,7 +153,7 @@ footer .fname{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:
   <div class="shimmer"></div>
   <p>Architect-grade glass designs — doors, partitions, mirrors, wardrobes aur shower cabins. Apne ghar ke liye best design chunein.</p>
   <div class="btns">
-    <a class="btn btn-main" href="#categories">Designs Dekho</a>
+    <a class="btn btn-main" href="#" id="designsBtn">Designs Dekho</a>
     <a class="btn btn-glass" href="https://wa.me/918160177624?text=Namaste%2C%20mujhe%20Sudarshan%20Glass%20Centre%20ke%20designs%20ke%20baare%20mein%20jaankari%20chahiye" target="_blank" rel="noopener">WhatsApp Karo</a>
   </div>
   <div class="stats">
@@ -210,6 +210,10 @@ const catgrid=document.getElementById('catgrid'),chips=document.getElementById('
 gallery=document.getElementById('gallery'),search=document.getElementById('search'),
 gTitle=document.getElementById('galleryTitle'),gCount=document.getElementById('galleryCount');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+addEventListener('load',()=>scrollTo(0,0));scrollTo(0,0);
+document.getElementById('designsBtn').onclick=e=>{e.preventDefault();document.getElementById('categories').scrollIntoView({behavior:'smooth'});};
 
 function initCats(){
   catgrid.innerHTML='';
@@ -222,7 +226,7 @@ function initCats(){
   });
   const names=DATA.categories.map(c=>c.name);
   const group=`<div class="marquee-group">${names.map(n=>`<span>${n}</span><i>◆</i>`).join('')}</div>`;
-  document.getElementById('marquee').innerHTML=group+group;
+  const mq=document.getElementById('marquee');mq.innerHTML=group+group;mq.style.animation='none';void mq.offsetWidth;mq.style.animation='marq 28s linear infinite';
 }
 function renderChips(){
   chips.innerHTML='';
@@ -230,9 +234,9 @@ function renderChips(){
     const b=document.createElement('button');
     b.className='chip'+(name===activeCat?' on':'');
     b.textContent=name;
-    b.onclick=()=>setCat(name);
+    b.onclick=()=>{window.__chipScroll=true;setCat(name);};
     chips.appendChild(b);
-    if(name===activeCat)b.scrollIntoView({block:'nearest',inline:'center',behavior:reduced?'auto':'smooth'});
+    if(name===activeCat&&window.__chipScroll)chips.scrollTo({left:b.offsetLeft-chips.clientWidth/2+b.clientWidth/2,behavior:'smooth'});
   });
 }
 function setCat(name){activeCat=name;renderChips();renderGallery(true);}
