@@ -196,8 +196,7 @@ details.card[open] summary::after{content:'–'}
 
 <section class="card" id="billCard">
   <div class="bill-head">
-    <h2>SG SURAT</h2>
-    <p>ESTIMATE / ORDER</p>
+    <h2>ESTIMATE / ORDER</h2>
   </div>
   <h2 class="no-print">4 · Estimate / Order</h2>
   <div class="row no-print">
@@ -217,7 +216,7 @@ details.card[open] summary::after{content:'–'}
     <button class="btn btn-glass" id="copyBtn" type="button">Copy Bill</button>
     <button class="btn btn-glass" id="printBtn" type="button" style="grid-column:1/-1">PDF Banao / Share</button>
   </div>
-  <p class="note no-print" id="pdfMsg" role="status">PDF dabane par SG SURAT ESTIMATE / ORDER format ki PDF banegi — iPhone par share/save ka option khulega.</p>
+  <p class="note no-print" id="pdfMsg" role="status">PDF dabane par ESTIMATE / ORDER format ki PDF banegi — iPhone par share/save ka option khulega.</p>
   <button class="btn btn-glass no-print" id="clearBtn" type="button" style="margin-top:10px">Naya Bill (sab saaf karo)</button>
 </section>
 
@@ -587,11 +586,11 @@ function glassTint(label){
   return{fill:"0.88 0.93 0.96",edge:"0.45 0.58 0.70",shine:"1 1 1"};
 }
 async function buildBillPdf(){
-  /* SG SURAT ESTIMATE / ORDER format — landscape, royal blue dark + black premium */
+  /* ESTIMATE / ORDER format — landscape, royal blue dark + black premium */
   const W=842,H=595,M=30,CW=W-2*M;
   const ROYAL="0.02 0.10 0.38",ROYAL2="0.05 0.20 0.62",ROYAL_DARK="0.01 0.06 0.28",
         SILVER="0.72 0.82 1",INK="0.01 0.06 0.28",GREY="0.10 0.20 0.45",LIGHT="0.93 0.96 1",LINE="0.02 0.10 0.38";
-  const logo=await loadLogoJpeg();
+  const logo=null;
   const pages=[];let ops=null,y=0,pageNo=0;
   const party=$("party").value.trim(),date=$("billDate").value,phone=$("phone").value.trim(),haste=$("haste").value.trim();
   const dateTxt=date?date.split("-").reverse().join("-"):"";
@@ -632,22 +631,7 @@ async function buildBillPdf(){
     pageNo++;
     if(first){
       rect(0,H-10,W,10,ROYAL_DARK,null);rect(0,H-14,W,4,ROYAL2,null);rect(0,0,W,8,ROYAL_DARK,null);rect(0,8,W,3,ROYAL2,null);
-      /* logo circle left */
-      const cx=M+30,cy=H-48,r=28,k=0.5523*r;
-      if(logo){
-        ops.push("q "+cx+" "+(cy-r)+" m "+(cx+k)+" "+(cy-r)+" "+(cx+r)+" "+(cy-k)+" "+(cx+r)+" "+cy+" c "+
-          (cx+r)+" "+(cy+k)+" "+(cx+k)+" "+(cy+r)+" "+cx+" "+(cy+r)+" c "+
-          (cx-k)+" "+(cy+r)+" "+(cx-r)+" "+(cy+k)+" "+(cx-r)+" "+cy+" c "+
-          (cx-r)+" "+(cy-k)+" "+(cx-k)+" "+(cy-r)+" "+cx+" "+(cy-r)+" c W n "+
-          (2*r)+" 0 0 "+(2*r)+" "+(cx-r)+" "+(cy-r)+" cm /Im1 Do Q");
-      }
-      ops.push(ROYAL2+" RG 1.2 w "+cx+" "+(cy-r)+" m "+(cx+k)+" "+(cy-r)+" "+(cx+r)+" "+(cy-k)+" "+(cx+r)+" "+cy+" c "+
-        (cx+r)+" "+(cy+k)+" "+(cx+k)+" "+(cy+r)+" "+cx+" "+(cy+r)+" c "+
-        (cx-k)+" "+(cy+r)+" "+(cx-r)+" "+(cy+k)+" "+(cx-r)+" "+cy+" c "+
-        (cx-r)+" "+(cy-k)+" "+(cx-k)+" "+(cy-r)+" "+cx+" "+(cy-r)+" c S");
-      txtCenter("SG",W/2,H-40,30,true,ROYAL);
-      txtCenter("S U R A T",W/2,H-58,11,true,ROYAL2);
-      txtCenter("E S T I M A T E  /  O R D E R",W/2,H-76,12,true,INK);
+      txtCenter("E S T I M A T E  /  O R D E R",W/2,H-56,20,true,ROYAL);
       y=H-92;
       /* M/s + Date/Mobile/Haste box */
       const boxH=54,rx=M+CW-250;
@@ -667,7 +651,7 @@ async function buildBillPdf(){
       });
       y-=boxH+16;
     }else{
-      txt("SG SURAT - ESTIMATE / ORDER (continued)",M,H-36,11,true,ROYAL);
+      txt("ESTIMATE / ORDER (continued)",M,H-36,11,true,ROYAL);
       txtRight("Estimate No: "+$("billNo").value,W-M,H-36,9,false,GREY);
       y=H-68;
     }
@@ -775,13 +759,13 @@ $("printBtn").onclick=async()=>{
   if(!items.length){alert("Pehle bill mein item add karo, fir PDF banao.");return}
   try{
     const blob=await buildBillPdf();
-    const filename="SG-Estimate-"+String($("billNo").value||"bill").replace(/[^\w-]+/g,"-")+".pdf";
+    const filename="Estimate-"+String($("billNo").value||"bill").replace(/[^\w-]+/g,"-")+".pdf";
     let file=null;
     try{file=new File([blob],filename,{type:"application/pdf"})}catch(e){}
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
       msg.textContent="PDF ban gayi — share/save wala option khul raha hai...";
-      navigator.share({files:[file],title:"SG SURAT Estimate",
-        text:"SG SURAT - Estimate / Order "+$("billNo").value})
+      navigator.share({files:[file],title:"Estimate / Order",
+        text:"Estimate / Order "+$("billNo").value})
         .then(()=>{msg.textContent="✓ PDF share/save ho gayi."})
         .catch(err=>{
           if(err&&err.name==="AbortError"){msg.textContent="Share band kar diya — PDF chahiye toh button fir dabao."}
