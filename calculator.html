@@ -204,8 +204,9 @@ details.card[open] summary::after{content:'–'}
   <div class="grand"><span>Grand Total</span><b id="grand">₹0</b></div>
   <div class="btnrow no-print">
     <a class="btn btn-wa" id="waShare" href="#" target="_blank" rel="noopener">WhatsApp Bhejo</a>
-    <button class="btn btn-glass" id="printBtn" type="button">Print / PDF</button>
+    <button class="btn btn-glass" id="printBtn" type="button">PDF Banao / Share</button>
   </div>
+  <p class="note no-print" id="pdfMsg" role="status">PDF dabane par bill ki PDF banegi — iPhone par share/save ka option khulega.</p>
   <button class="btn btn-glass no-print" id="clearBtn" type="button" style="margin-top:10px">Naya Bill (sab saaf karo)</button>
 </section>
 
@@ -493,7 +494,150 @@ $("quick").addEventListener("input",e=>{
 });
 ["glass","customRate","w","h","qty","crystal","pel","other","party","phone","billNo","billDate"]
   .forEach(id=>$(id).addEventListener("input",()=>{save();render()}));
-$("printBtn").onclick=()=>window.print();
+/* ---- PDF bill (iPhone Safari ke liye: window.print par nirbhar nahi) ----
+   Asli PDF file phone par hi banti hai, fir Share sheet / download khulta hai.
+   PDF banane mein gadbad ho toh purana print wala rasta fallback hai. */
+function pdfSafe(t){
+  return String(t==null?"":t)
+    .replace(/₹/g,"Rs. ").replace(/×/g,"x").replace(/[·•]/g,"-")
+    .replace(/[—–]/g,"-").replace(/[^\x20-\x7E]/g,"")
+    .replace(/\\/g,"\\\\").replace(/\(/g,"\\(").replace(/\)/g,"\\)");
+}
+function pdfWrap(text,maxChars){
+  const words=String(text).split(/\s+/).filter(Boolean),lines=[];let cur="";
+  for(const w of words){
+    if(cur&&((cur+" "+w).length>maxChars)){lines.push(cur);cur=w}
+    else cur=cur?cur+" "+w:w;
+  }
+  if(cur)lines.push(cur);
+  return lines.length?lines:[""];
+}
+function buildBillPdf(){
+  const W=595,H=842,M=42,CW=W-2*M;
+  const pages=[];let ops=null,y=0;
+  const party=$("party").value.trim(),date=$("billDate").value;
+  const dateTxt=date?date.split("-").reverse().join("/"):"";
+  const grand=items.reduce((s,c)=>s+c.total,0);
+  function txt(str,x,yy,size,bold,rgb){
+    ops.push("BT /"+(bold?"F2":"F1")+" "+size+" Tf "+rgb+" rg 1 0 0 1 "+x.toFixed(1)+" "+yy.toFixed(1)+" Tm ("+pdfSafe(str)+") Tj ET");
+  }
+  function txtRight(str,rightX,yy,size,bold,rgb){
+    const w=pdfSafe(str).length*size*(bold?0.60:0.55);
+    txt(str,Math.max(M,rightX-w),yy,size,bold,rgb);
+  }
+  function txtCenter(str,yy,size,bold,rgb){
+    const w=pdfSafe(str).length*size*(bold?0.60:0.55);
+    txt(str,(W-w)/2,yy,size,bold,rgb);
+  }
+  function rule(yy,rgb,width){
+    ops.push(rgb+" RG "+(width||0.7)+" w "+M+" "+yy.toFixed(1)+" m "+(W-M)+" "+yy.toFixed(1)+" l S");
+  }
+  function header(){
+    ops.push("0.02 0.06 0.13 rg 0 "+(H-96)+" "+W+" 96 re f");
+    ops.push("0.76 0.81 0.87 RG 1 w "+M+" "+(H-96)+" m "+(W-M)+" "+(H-96)+" l S");
+    txtCenter("Sudarshan Glass Centre",H-44,23,true,"1 1 1");
+    txtCenter("Premium Glass & Interiors  -  Since 1996",H-64,11,false,"0.85 0.89 0.94");
+    txtCenter("WhatsApp: 81601 77624",H-80,10,false,"0.76 0.81 0.87");
+    y=H-122;
+  }
+  function newPage(){ops=[];pages.push(ops);header()}
+  function ensure(space){if(y-space<M+26)newPage()}
+  newPage();
+  txt("Glass Bill",M,y,16,true,"0.04 0.11 0.23");y-=20;
+  txt("Bill No: "+$("billNo").value+(dateTxt?"    Date: "+dateTxt:""),M,y,11,false,"0.25 0.32 0.42");y-=16;
+  if(party){pdfWrap("Party: "+party,78).forEach(l=>{ensure(16);txt(l,M,y,11,false,"0.25 0.32 0.42");y-=16})}
+  y-=4;rule(y,"0.04 0.11 0.23",1.4);y-=22;
+  items.forEach((c,i)=>{
+    const details=[
+      "Size "+c.w+"x"+c.h+" inch  -  "+c.qty+" pcs  -  Area "+num(c.area)+" sqft",
+      "Rate Rs. "+c.rate+"/sqft  -  Glass "+inr(c.glassAmt)
+    ];
+    if(c.fixed)details.push("Bend/fixed charge = "+inr(c.fixed));
+    if(c.crystal)details.push("Crystal Dhar "+num(c.rft)+" RFT x Rs. "+CRYSTAL+" = "+inr(c.crystalAmt));
+    if(c.pel)details.push("Pel Dhar "+num(c.rft)+" RFT x Rs. "+PEL+" = "+inr(c.pelAmt));
+    if(c.other)details.push("Other = "+inr(c.other));
+    const titleLines=pdfWrap((i+1)+". "+c.label+(c.tough?" (Toughened)":""),42);
+    const detailLines=details.flatMap(d=>pdfWrap(d,62));
+    const ratio=c.w/c.h;let rw,rh;
+    if(ratio>=1){rw=64;rh=Math.max(24,64/ratio)}else{rh=64;rw=Math.max(24,64*ratio)}
+    const blockH=Math.max(rh+16,titleLines.length*16+detailLines.length*14+8);
+    ensure(blockH+14);
+    const top=y;
+    /* glass ka rectangle visual, asal size ke ratio mein */
+    ops.push("0.93 0.95 0.97 rg "+M+" "+(top-rh+4).toFixed(1)+" "+rw.toFixed(1)+" "+rh.toFixed(1)+" re f");
+    ops.push("0.35 0.44 0.55 RG 1.1 w "+M+" "+(top-rh+4).toFixed(1)+" "+rw.toFixed(1)+" "+rh.toFixed(1)+" re S");
+    txt(c.w+"x"+c.h+'"',M,top-rh-9,8.5,false,"0.45 0.52 0.62");
+    const tx=M+80;let ty=top;
+    titleLines.forEach((l,li)=>{
+      txt(l,tx,ty,12.5,true,"0.05 0.08 0.14");
+      if(li===0)txtRight(inr(c.total),W-M,ty,13,true,"0.04 0.11 0.23");
+      ty-=16;
+    });
+    detailLines.forEach(l=>{txt(l,tx,ty,10.5,false,"0.28 0.34 0.44");ty-=14});
+    y=top-blockH-6;
+    rule(y+8,"0.86 0.89 0.93",0.7);y-=8;
+  });
+  ensure(58);y-=2;rule(y,"0.04 0.11 0.23",1.6);y-=30;
+  txt("GRAND TOTAL",M,y,13,true,"0.04 0.11 0.23");
+  txtRight(inr(grand),W-M,y-2,20,true,"0.04 0.11 0.23");y-=34;
+  txt("Dhanyavaad! - Sudarshan Glass Centre, Since 1996",M,y,10.5,false,"0.45 0.52 0.62");
+  pages.forEach((pg,pi)=>{
+    const keep=ops;ops=pg;
+    txtCenter("Sudarshan Glass Centre  -  Page "+(pi+1)+" / "+pages.length,30,8.5,false,"0.55 0.61 0.70");
+    ops=keep;
+  });
+  /* PDF file jodo (sirf ASCII, isliye byte hisaab seedha hai) */
+  const objs=[];
+  const pageIds=pages.map((_,i)=>5+i*2),contentIds=pages.map((_,i)=>6+i*2);
+  objs[1]="<< /Type /Catalog /Pages 2 0 R >>";
+  objs[2]="<< /Type /Pages /Kids ["+pageIds.map(id=>id+" 0 R").join(" ")+"] /Count "+pages.length+" >>";
+  objs[3]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>";
+  objs[4]="<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>";
+  pages.forEach((pg,i)=>{
+    objs[pageIds[i]]="<< /Type /Page /Parent 2 0 R /MediaBox [0 0 "+W+" "+H+"] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents "+contentIds[i]+" 0 R >>";
+    const stream=pg.join("\n");
+    objs[contentIds[i]]="<< /Length "+stream.length+" >>\nstream\n"+stream+"\nendstream";
+  });
+  let pdf="%PDF-1.4\n";const offsets=[0];
+  for(let id=1;id<objs.length;id++){offsets[id]=pdf.length;pdf+=id+" 0 obj\n"+objs[id]+"\nendobj\n"}
+  const xref=pdf.length;
+  pdf+="xref\n0 "+objs.length+"\n0000000000 65535 f \n";
+  for(let id=1;id<objs.length;id++)pdf+=String(offsets[id]).padStart(10,"0")+" 00000 n \n";
+  pdf+="trailer\n<< /Size "+objs.length+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF";
+  return new Blob([pdf],{type:"application/pdf"});
+}
+function downloadPdf(blob,filename){
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+$("printBtn").onclick=()=>{
+  const msg=$("pdfMsg");
+  if(!items.length){alert("Pehle bill mein item add karo, fir PDF banao.");return}
+  try{
+    const blob=buildBillPdf();
+    const filename="Sudarshan-Bill-"+String($("billNo").value||"bill").replace(/[^\w-]+/g,"-")+".pdf";
+    let file=null;
+    try{file=new File([blob],filename,{type:"application/pdf"})}catch(e){}
+    if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
+      msg.textContent="PDF ban gayi — share/save wala option khul raha hai...";
+      navigator.share({files:[file],title:"Sudarshan Glass Centre Bill",
+        text:"Sudarshan Glass Centre - Glass Bill "+$("billNo").value})
+        .then(()=>{msg.textContent="✓ PDF share/save ho gayi."})
+        .catch(err=>{
+          if(err&&err.name==="AbortError"){msg.textContent="Share band kar diya — PDF chahiye toh button fir dabao."}
+          else{downloadPdf(blob,filename);msg.textContent="✓ PDF download ho gayi — Files/Downloads mein dekho."}
+        });
+    }else{
+      downloadPdf(blob,filename);
+      msg.textContent="✓ PDF ban gayi — download/preview khulega, wahan se save ya share kar lo.";
+    }
+  }catch(e){
+    msg.textContent="PDF nahi bani, print wala page khol raha hu...";
+    window.print();
+  }
+};
 $("clearBtn").onclick=()=>{
   if(!confirm("Naya bill? Saare items saaf ho jayenge."))return;
   items=[];editIdx=-1;$("party").value="";$("phone").value="";
