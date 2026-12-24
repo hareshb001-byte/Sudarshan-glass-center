@@ -196,8 +196,8 @@ details.card[open] summary::after{content:'–'}
 
 <section class="card" id="billCard">
   <div class="bill-head">
-    <h2>Sudarshan Glass Centre</h2>
-    <p>Premium Glass &amp; Interiors · Since 1996 · WhatsApp: 81601 77624</p>
+    <h2>SG SURAT</h2>
+    <p>ESTIMATE / ORDER</p>
   </div>
   <h2 class="no-print">4 · Estimate / Order</h2>
   <div class="row no-print">
@@ -648,9 +648,6 @@ async function buildBillPdf(){
       txtCenter("SG",W/2,H-40,30,true,ROYAL);
       txtCenter("S U R A T",W/2,H-58,11,true,ROYAL2);
       txtCenter("E S T I M A T E  /  O R D E R",W/2,H-76,12,true,INK);
-      txtRight("Sudarshan Glass Centre",W-M,H-34,10,true,ROYAL);
-      txtRight("Since 1996",W-M,H-48,9,false,GREY);
-      txtRight("WhatsApp: 81601 77624",W-M,H-62,9,false,GREY);
       y=H-92;
       /* M/s + Date/Mobile/Haste box */
       const boxH=54,rx=M+CW-250;
@@ -730,7 +727,6 @@ async function buildBillPdf(){
   pages.forEach((pg,pi)=>{
     const keep=ops;ops=pg;
     line(M,36,W-M,36,LINE,0.7);
-    txt("SG SURAT - Sudarshan Glass Centre - Since 1996 - WhatsApp: 81601 77624",M,25,8,false,GREY);
     txtRight("Page "+(pi+1)+" / "+pages.length,W-M,25,8,false,GREY);
     ops=keep;
   });
@@ -784,7 +780,7 @@ $("printBtn").onclick=async()=>{
     try{file=new File([blob],filename,{type:"application/pdf"})}catch(e){}
     if(file&&navigator.canShare&&navigator.canShare({files:[file]})){
       msg.textContent="PDF ban gayi — share/save wala option khul raha hai...";
-      navigator.share({files:[file],title:"Sudarshan Glass Centre Bill",
+      navigator.share({files:[file],title:"SG SURAT Estimate",
         text:"SG SURAT - Estimate / Order "+$("billNo").value})
         .then(()=>{msg.textContent="✓ PDF share/save ho gayi."})
         .catch(err=>{
