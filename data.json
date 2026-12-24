@@ -66,679 +66,792 @@
    "id": "doors-1",
    "name": "Customized Frame Doors",
    "category": "Doors",
-   "img": "images/doors/door-01.jpg"
+   "img": "images/doors/door-01.jpg",
+   "description": "Black aluminum frame glass double door — pooja room ke liye customized design. Size aur design aapke hisaab se ban jayega."
   },
   {
    "id": "doors-2",
-   "name": "Gold Frame Glass Door — Mantra Etching",
+   "name": "Gold Frame Glass Door — with brown tinted glass",
    "category": "Doors",
-   "img": "images/doors/door-02.jpg"
+   "img": "images/doors/door-02.jpg",
+   "description": "Golden frame ke saath brown tinted glass premium door. Pooja room ke liye ek dum royal look."
   },
   {
    "id": "doors-3",
    "name": "Arched Glass Door",
    "category": "Doors",
-   "img": "images/doors/door-03.jpg"
+   "img": "images/doors/door-03.jpg",
+   "description": "Arch shape wala designer glass door, soft golden frame ke saath. Ghar ko premium mandir jaisa look deta hai."
   },
   {
    "id": "doors-4",
    "name": "Lotus Design Pooja Door",
    "category": "Doors",
-   "img": "images/doors/door-04.jpg"
+   "img": "images/doors/door-04.jpg",
+   "description": "Lotus (kamal) design wala pooja room glass door, black frame aur bell pattern ke saath."
   },
   {
    "id": "doors-5",
    "name": "Frosted Glass Pooja Door",
    "category": "Doors",
-   "img": "images/doors/door-05.jpg"
+   "img": "images/doors/door-05.jpg",
+   "description": "Frosted glass pooja door — andar ki roshni soft dikhti hai, privacy bhi rehti hai."
   },
   {
    "id": "doors-6",
    "name": "Golden Mesh Glass Door",
    "category": "Doors",
-   "img": "images/doors/door-06.jpg"
+   "img": "images/doors/door-06.jpg",
+   "description": "Golden mesh pattern wala chamakta glass door. Light ke saath iska look ek dum gajab aata hai."
   },
   {
    "id": "doors-7",
    "name": "Black Fluted Glass Door",
    "category": "Doors",
-   "img": "images/doors/door-07.jpg"
+   "img": "images/doors/door-07.jpg",
+   "description": "Black fluted (line wala) glass door — modern, bold aur premium finish."
   },
   {
    "id": "doors-8",
    "name": "Frosted Glass Corner Partition",
    "category": "Doors",
-   "img": "images/doors/door-08.jpg"
+   "img": "images/doors/door-08.jpg",
+   "description": "Corner partition style frosted glass frame — pooja room ya room divider ke liye perfect."
   },
   {
    "id": "doors-9",
-   "name": "Arched Mesh Glass Door",
+   "name": "Arched fabric  Glass Door",
    "category": "Doors",
-   "img": "images/doors/door-09.jpg"
+   "img": "images/doors/door-09.jpg",
+   "description": "Arch design ke saath fabric glass door — halka, sundar aur hawa-daar look."
   },
   {
    "id": "doors-10",
-   "name": "Frosted Texture Glass Door",
+   "name": "Fabric frost  Texture Glass Door",
    "category": "Doors",
-   "img": "images/doors/door-10.jpg"
+   "img": "images/doors/door-10.jpg",
+   "description": "Fabric Texture  glass double door, designer handle ke saath. Pooja room ke liye shant aur sundar."
   },
   {
    "id": "partition-glass-1",
    "name": "Bronze Revolving Partition Panels",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-01.jpg"
+   "img": "images/partition-glass/partition-01.jpg",
+   "description": "Bronze fluted glass ke ghumne wale partition panels — staircase aur living area ke liye ek dum premium look."
   },
   {
    "id": "partition-glass-2",
    "name": "Dining–Living Fluted Glass Partition",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-02.jpg"
+   "img": "images/partition-glass/partition-02.jpg",
+   "description": "Dining aur living ke beech textured fluted glass partition, black frame ke saath."
   },
   {
    "id": "partition-glass-3",
    "name": "Sun Mirror Glass Partition",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-03.jpg"
+   "img": "images/partition-glass/partition-03.jpg",
+   "description": "Sun design golden mirror wala glass partition — living room ke liye showpiece look."
   },
   {
    "id": "partition-glass-4",
    "name": "Gold Oval Fluted Glass Partition",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-04.jpg"
+   "img": "images/partition-glass/partition-04.jpg",
+   "description": "Golden oval fluted glass panels aur round mirror wala bada designer partition."
   },
   {
    "id": "partition-glass-5",
    "name": "Gold Fluted Partition — Round Mirror",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-05.jpg"
+   "img": "images/partition-glass/partition-05.jpg",
+   "description": "Golden fluted glass partition, beech mein designer round mirror ke saath."
   },
   {
    "id": "partition-glass-6",
    "name": "Gold Oval Mirror Partition",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-06.jpg"
+   "img": "images/partition-glass/partition-06.jpg",
+   "description": "Golden oval frame, fluted glass aur round mirror wala designer partition."
   },
   {
    "id": "partition-glass-7",
    "name": "Black Grid Glass Partition",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-07.jpg"
+   "img": "images/partition-glass/partition-07.jpg",
+   "description": "Bada black grid pattern glass partition — office aur ghar dono ke liye premium."
   },
   {
    "id": "partition-glass-8",
    "name": "Black Oval Fluted Partition",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-08.jpg"
+   "img": "images/partition-glass/partition-08.jpg",
+   "description": "Black oval frame fluted glass partition — modern aur bold design."
   },
   {
    "id": "partition-glass-9",
    "name": "Black Circle Pattern Partition",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-09.jpg"
+   "img": "images/partition-glass/partition-09.jpg",
+   "description": "Black frame mein circle pattern wala designer glass partition."
   },
   {
    "id": "partition-glass-10",
    "name": "Oval Frosted Glass Partition",
    "category": "Partition Glass",
-   "img": "images/partition-glass/partition-10.jpg"
+   "img": "images/partition-glass/partition-10.jpg",
+   "description": "Oval shape frosted textured glass partition, black frame ke saath."
   },
   {
    "id": "led-touch-mirror-1",
    "name": "Royal Shape LED Touch Mirror",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-01.jpg"
+   "img": "images/led-touch-mirror/mirror-01.jpg",
+   "description": "Royal designer shape LED touch mirror, golden finish ke saath."
   },
   {
    "id": "led-touch-mirror-2",
    "name": "U-Shape Gold LED Touch Mirror",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-02.jpg"
+   "img": "images/led-touch-mirror/mirror-02.jpg",
+   "description": "U-shape golden frame LED touch mirror — modern bathroom look."
   },
   {
    "id": "led-touch-mirror-3",
    "name": "Rectangle LED Touch Mirror Set",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-03.jpg"
+   "img": "images/led-touch-mirror/mirror-03.jpg",
+   "description": "Bade rectangle LED touch mirrors — vanity area ke liye hotel jaisa look."
   },
   {
    "id": "led-touch-mirror-4",
    "name": "Egg Shape LED Touch Mirror",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-04.jpg"
+   "img": "images/led-touch-mirror/mirror-04.jpg",
+   "description": "Egg shape LED touch mirror, golden basin vanity ke saath premium look."
   },
   {
    "id": "led-touch-mirror-5",
    "name": "Arch LED Touch Mirror",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-05.jpg"
+   "img": "images/led-touch-mirror/mirror-05.jpg",
+   "description": "Arch shape LED touch mirror — bathroom aur dressing ke liye premium design."
   },
   {
    "id": "led-touch-mirror-6",
    "name": "Pebble Shape LED Touch Mirror",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-06.jpg"
+   "img": "images/led-touch-mirror/mirror-06.jpg",
+   "description": "Pebble shape LED touch mirror — soft warm light ke saath designer look."
   },
   {
    "id": "led-touch-mirror-7",
    "name": "U-Shape Marble LED Touch Mirror",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-07.jpg"
+   "img": "images/led-touch-mirror/mirror-07.jpg",
+   "description": "Marble bathroom mein U-shape LED touch mirror, black frame ke saath."
   },
   {
    "id": "led-touch-mirror-8",
    "name": "Triangle LED Touch Mirror",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-08.jpg"
+   "img": "images/led-touch-mirror/mirror-08.jpg",
+   "description": "Triangle shape LED touch mirror — sabse alag, sabse stylish design."
   },
   {
    "id": "led-touch-mirror-9",
    "name": "Twin Wavy LED Touch Mirrors",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-09.jpg"
+   "img": "images/led-touch-mirror/mirror-09.jpg",
+   "description": "Do wavy shape LED touch mirrors — double basin vanity ke liye designer pair."
   },
   {
    "id": "led-touch-mirror-10",
    "name": "Tall Oval LED Touch Mirror",
    "category": "LED Touch Mirror",
-   "img": "images/led-touch-mirror/mirror-10.jpg"
+   "img": "images/led-touch-mirror/mirror-10.jpg",
+   "description": "Bada tall oval LED touch mirror — dressing area mein full premium glow."
   },
   {
    "id": "wardrobe-sliding-doors-1",
    "name": "Diamond Check Wardrobe Sliding Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-01.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-01.jpg",
+   "description": "Black-grey diamond check pattern wardrobe sliding doors, glossy premium finish."
   },
   {
    "id": "wardrobe-sliding-doors-2",
    "name": "Nature Print Wardrobe Sliding Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-02.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-02.jpg",
+   "description": "Nature landscape print wale wardrobe sliding doors — poori profile glass par digital glass ki feel"
   },
   {
    "id": "wardrobe-sliding-doors-3",
    "name": "Cream Gold Wardrobe Sliding Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-03.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-03.jpg",
+   "description": "Cream glass aur golden frame wardrobe sliding doors, side fluted glass shelves ke saath."
   },
   {
    "id": "wardrobe-sliding-doors-4",
-   "name": "Plain Gloss Wardrobe Sliding Doors",
+   "name": "Black frame white bpg glass  Sliding Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-04.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-04.jpg",
+   "description": "White Plain glossy wardrobe sliding doors — saaf, modern aur minimal look."
   },
   {
    "id": "wardrobe-sliding-doors-5",
    "name": "Clear Glass Wardrobe Sliding Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-05.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-05.jpg",
+   "description": "Clear glass wardrobe sliding doors, andar LED light ke saath showroom look."
   },
   {
    "id": "wardrobe-sliding-doors-6",
    "name": "Bronze Glass Wardrobe Sliding Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-06.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-06.jpg",
+   "description": "Bronze tinted glass wardrobe sliding doors, andar shelves saaf dikhti hain."
   },
   {
    "id": "wardrobe-sliding-doors-7",
    "name": "Black White Wardrobe Sliding Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-07.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-07.jpg",
+   "description": "Black aur white glossy wardrobe sliding doors, wooden frame ke saath."
   },
   {
    "id": "wardrobe-sliding-doors-8",
    "name": "Tropical Leaf Print Wardrobe Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-08.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-08.jpg",
+   "description": "Tropical leaf aur bird print wale wardrobe sliding doors, rose-gold frame ke saath."
   },
   {
    "id": "wardrobe-sliding-doors-9",
    "name": "Grey Fluted Wardrobe Sliding Doors",
    "category": "Wardrobe Sliding Doors",
-   "img": "images/wardrobe-sliding-doors/wardrobe-09.jpg"
+   "img": "images/wardrobe-sliding-doors/wardrobe-09.jpg",
+   "description": "Grey fluted glass wardrobe sliding doors, black frame ke saath."
   },
   {
    "id": "shower-cabin-1",
-   "name": "Grey Marble Shower Cabin 16×45",
+   "name": "BLACK PROFILE Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-01.jpg"
+   "img": "images/shower-cabin/shower-01.jpg",
+   "description": "Grey marble bathroom mein black frame glass shower cabin ultra premium"
   },
   {
    "id": "shower-cabin-2",
    "name": "Bronze Fluted Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-02.jpg"
+   "img": "images/shower-cabin/shower-02.jpg",
+   "description": "Bronze fluted glass shower cabin — privacy ke saath royal look."
   },
   {
    "id": "shower-cabin-3",
    "name": "LED Mirror Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-03.jpg"
+   "img": "images/shower-cabin/shower-03.jpg",
+   "description": "Black frame shower cabin, LED mirror vanity ke saath."
   },
   {
    "id": "shower-cabin-4",
    "name": "Black Glass Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-04.jpg"
+   "img": "images/shower-cabin/shower-04.jpg",
+   "description": "Black frame clear glass shower cabin,"
   },
   {
    "id": "shower-cabin-5",
    "name": "Black Frame Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-05.jpg"
+   "img": "images/shower-cabin/shower-05.jpg",
+   "description": "Exclusive 16×45 frame black glass shower cabin — bada aur premium bathroom look."
   },
   {
    "id": "shower-cabin-6",
    "name": "Gold Frame Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-06.jpg"
+   "img": "images/shower-cabin/shower-06.jpg",
+   "description": "Golden frame glass shower cabin — marble bathroom mein ek dum royal."
   },
   {
    "id": "shower-cabin-7",
-   "name": "Rose Gold Shower Cabin 16×45",
+   "name": "Mocha brown Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-07.jpg"
+   "img": "images/shower-cabin/shower-07.jpg",
+   "description": "Mocha brown  frame tempered  glass shower cabin."
   },
   {
    "id": "shower-cabin-8",
    "name": "Gold Marble Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-08.jpg"
+   "img": "images/shower-cabin/shower-08.jpg",
+   "description": "Designer marble aur golden frame shower cabin — sabse premium design."
   },
   {
    "id": "shower-cabin-9",
    "name": "Bathtub Shower Cabin 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-09.jpg"
+   "img": "images/shower-cabin/shower-09.jpg",
+   "description": "Bathtub ke saath black frame glass shower cabin, wooden ceiling look."
   },
   {
    "id": "shower-cabin-10",
    "name": "Twin Shower Cabins 16×45",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-10.jpg"
+   "img": "images/shower-cabin/shower-10.jpg",
+   "description": "Do side black frame glass cabins — shower aur WC alag alag, beech mein vanity."
   },
   {
    "id": "shower-cabin-11",
    "name": "Shower Cabin",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-cabin-new-01.jpg"
+   "img": "images/shower-cabin/shower-cabin-new-01.jpg",
+   "description": "Shower Cabin design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "shower-cabin-12",
    "name": "Shower Cabin",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-cabin-new-02.jpg"
+   "img": "images/shower-cabin/shower-cabin-new-02.jpg",
+   "description": "Shower Cabin design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "shower-cabin-13",
    "name": "Shower Cabin",
    "category": "Shower Cabin 16×45 Frames",
-   "img": "images/shower-cabin/shower-cabin-new-03.jpg"
+   "img": "images/shower-cabin/shower-cabin-new-03.jpg",
+   "description": "Shower Cabin design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "mandir-door-1",
    "name": "Lotus Golden Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-01.jpg"
+   "img": "images/mandir-door/mandir-01.jpg",
+   "description": "Golden fluted glass mandir door, beech mein bada lotus design aur andar light glow."
   },
   {
    "id": "mandir-door-2",
-   "name": "Bell Toran Mandir Door",
+   "name": "Designer profile Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-02.jpg"
+   "img": "images/mandir-door/mandir-02.jpg",
+   "description": "Golden designer shapes profile Glass mandir door   ghantiyon ke saath,"
   },
   {
    "id": "mandir-door-3",
    "name": "Kamdhenu Lotus Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-03.jpg"
+   "img": "images/mandir-door/mandir-03.jpg",
+   "description": "Kamdhenu aur lotus glass painting wala mandir door,"
   },
   {
    "id": "mandir-door-4",
    "name": "Shankh Chakra Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-04.jpg"
+   "img": "images/mandir-door/mandir-04.jpg",
+   "description": "Arch shape golden fluted mandir door, shankh-chakra design aur chhoti ghantiyon ke saath."
   },
   {
    "id": "mandir-door-5",
    "name": "Arch Bronze Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-05.jpg"
+   "img": "images/mandir-door/mandir-05.jpg",
+   "description": "Bade arch mein bronze fluted glass mandir door, ghantiyon wali patti ke saath."
   },
   {
    "id": "mandir-door-6",
-   "name": "Shubh Chinh Mandir Door",
+   "name": "Shubh Mandir profile door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-06.jpg"
+   "img": "images/mandir-door/mandir-06.jpg",
+   "description": ""
   },
   {
    "id": "mandir-door-7",
    "name": "Grid Fluted Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-07.jpg"
+   "img": "images/mandir-door/mandir-07.jpg",
+   "description": "Grid pattern fluted glass mandir door, bronze frame ke saath."
   },
   {
    "id": "mandir-door-8",
    "name": "Frosted Bell Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-08.jpg"
+   "img": "images/mandir-door/mandir-08.jpg",
+   "description": "Frosted glass mandir door, upar-neeche ghantiyon ki line aur tree handle ke saath."
   },
   {
    "id": "mandir-door-9",
    "name": "Mor Pankh Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-09.jpg"
+   "img": "images/mandir-door/mandir-09.jpg",
+   "description": "Mor pankh design aur ghantiyon wala fluted glass mandir door."
   },
   {
    "id": "mandir-door-10",
    "name": "Golden Bell Mandir Door",
    "category": "Mandir Door Design",
-   "img": "images/mandir-door/mandir-10.jpg"
+   "img": "images/mandir-door/mandir-10.jpg",
+   "description": "Golden frame fluted glass mandir door, beech mein sunehri ghantiyon ki patti."
   },
   {
    "id": "wardrobe-45mm-1",
    "name": "LED Glass 45mm Wardrobe Shutters",
    "category": "45mm Wardrobe Profile Shutters",
-   "img": "images/wardrobe-45mm/shutter-01.jpg"
+   "img": "images/wardrobe-45mm/shutter-01.jpg",
+   "description": "45mm profile glass wardrobe shutters,"
   },
   {
    "id": "wardrobe-45mm-2",
    "name": "Fluted Glass 45mm Wardrobe Shutters",
    "category": "45mm Wardrobe Profile Shutters",
-   "img": "images/wardrobe-45mm/shutter-02.jpg"
+   "img": "images/wardrobe-45mm/shutter-02.jpg",
+   "description": "45mm profile fluted glass wardrobe shutters, wooden panel ke saath bada setup."
   },
   {
    "id": "wardrobe-45mm-3",
    "name": "Grey Fluted 45mm Wardrobe Shutters",
    "category": "45mm Wardrobe Profile Shutters",
-   "img": "images/wardrobe-45mm/shutter-03.jpg"
+   "img": "images/wardrobe-45mm/shutter-03.jpg",
+   "description": "45mm profile grey fluted glass wardrobe shutters, white wardrobe ke saath."
   },
   {
    "id": "wardrobe-45mm-4",
    "name": "White Gloss 45mm Wardrobe Shutters",
    "category": "45mm Wardrobe Profile Shutters",
-   "img": "images/wardrobe-45mm/shutter-04.jpg"
+   "img": "images/wardrobe-45mm/shutter-04.jpg",
+   "description": "45mm profile white glossy wardrobe shutters, black slim frame ke saath."
   },
   {
    "id": "wardrobe-45mm-5",
    "name": "Black Glass 45mm Wardrobe Shutters",
    "category": "45mm Wardrobe Profile Shutters",
-   "img": "images/wardrobe-45mm/shutter-05.jpg"
+   "img": "images/wardrobe-45mm/shutter-05.jpg",
+   "description": "45mm profile black glass wardrobe shutters — mirror jaisa premium look."
   },
   {
    "id": "wardrobe-45mm-6",
    "name": "Bronze Tinted 45mm Wardrobe Shutters",
    "category": "45mm Wardrobe Profile Shutters",
-   "img": "images/wardrobe-45mm/shutter-06.jpg"
+   "img": "images/wardrobe-45mm/shutter-06.jpg",
+   "description": "45mm profile bronze tinted glass wardrobe shutters, full height."
   },
   {
    "id": "glass-railing-1",
    "name": "Wooden Top Glass Railing",
    "category": "Glass Railing",
-   "img": "images/glass-railing/railing-01.jpg"
+   "img": "images/glass-railing/railing-01.jpg",
+   "description": "Wooden top rail ke saath frameless stair glass railing."
   },
   {
    "id": "glass-railing-2",
    "name": "Double Height Glass Railing",
    "category": "Glass Railing",
-   "img": "images/glass-railing/railing-02.jpg"
+   "img": "images/glass-railing/railing-02.jpg",
+   "description": "Double height area ke liye black top glass railing — poora open premium look."
   },
   {
    "id": "glass-railing-3",
    "name": "Black Frame Stair Glass Railing",
    "category": "Glass Railing",
-   "img": "images/glass-railing/railing-03.jpg"
+   "img": "images/glass-railing/railing-03.jpg",
+   "description": "Black frame stair glass railing, granite steps ke saath."
   },
   {
    "id": "glass-railing-4",
    "name": "Golden Handrail Glass Railing",
    "category": "Glass Railing",
-   "img": "images/glass-railing/railing-04.jpg"
+   "img": "images/glass-railing/railing-04.jpg",
+   "description": "Golden handrail stair glass railing — royal premium finish."
   },
   {
    "id": "glass-railing-5",
    "name": "Wooden Handrail Glass Railing",
    "category": "Glass Railing",
-   "img": "images/glass-railing/railing-05.jpg"
+   "img": "images/glass-railing/railing-05.jpg",
+   "description": "Wooden handrail ke saath stair glass railing, white steps par classic look."
   },
   {
    "id": "glass-railing-6",
    "name": "Black Handrail Glass Railing",
    "category": "Glass Railing",
-   "img": "images/glass-railing/railing-06.jpg"
+   "img": "images/glass-railing/railing-06.jpg",
+   "description": "Black handrail stair glass railing — modern aur saaf design."
   },
   {
    "id": "office-cabins-1",
    "name": "Marketing Glass Office Cabin",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-01.jpg"
+   "img": "images/office-cabins/office-01.jpg",
+   "description": "Clear glass office cabin frosted band ke saath, meeting room look."
   },
   {
    "id": "office-cabins-2",
    "name": "Black Grid Office Cabin",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-02.jpg"
+   "img": "images/office-cabins/office-02.jpg",
+   "description": "Black grid frame glass office cabin — bada aur modern setup."
   },
   {
    "id": "office-cabins-3",
    "name": "Corner Glass Office Cabin",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-03.jpg"
+   "img": "images/office-cabins/office-03.jpg",
+   "description": "Corner glass office cabin slim black frame ke saath."
   },
   {
    "id": "office-cabins-4",
    "name": "Long Glass Office Partition",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-04.jpg"
+   "img": "images/office-cabins/office-04.jpg",
+   "description": "Lambi black frame glass office partition, cabin ke saath."
   },
   {
    "id": "office-cabins-5",
    "name": "Curved Glass Office Cabin",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-05.jpg"
+   "img": "images/office-cabins/office-05.jpg",
+   "description": "Curved fluted glass office cabin, bronze frame ke saath premium look."
   },
   {
    "id": "office-cabins-6",
    "name": "Glass Cabin With Slat Partition",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-06.jpg"
+   "img": "images/office-cabins/office-06.jpg",
+   "description": "Glass office cabin black slat partition ke saath."
   },
   {
    "id": "office-cabins-7",
    "name": "Full Glass Conference Cabin",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-07.jpg"
+   "img": "images/office-cabins/office-07.jpg",
+   "description": "Poora glass conference cabin, slim black profile ke saath."
   },
   {
    "id": "office-cabins-8",
    "name": "Designer Glass Office Cabin",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-08.jpg"
+   "img": "images/office-cabins/office-08.jpg",
+   "description": "Designer ceiling ke neeche frameless glass office cabin."
   },
   {
    "id": "office-cabins-9",
    "name": "Frosted Glass Office Cabin",
    "category": "Office Cabins & Partition",
-   "img": "images/office-cabins/office-09.jpg"
+   "img": "images/office-cabins/office-09.jpg",
+   "description": "Frosted glass office cabin wooden wall aur herringbone floor ke saath."
   },
   {
    "id": "slim-wardrobe-1",
    "name": "Backlit Fluted Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-01.jpg"
+   "img": "images/slim-wardrobe/slim-01.jpg",
+   "description": "Slim profile backlit fluted glass wardrobe shutters, golden frame ke saath."
   },
   {
    "id": "slim-wardrobe-2",
    "name": "Bronze Fluted Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-02.jpg"
+   "img": "images/slim-wardrobe/slim-02.jpg",
+   "description": "Slim profile bronze fluted glass wardrobe shutters."
   },
   {
    "id": "slim-wardrobe-3",
    "name": "Black Fluted Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-03.jpg"
+   "img": "images/slim-wardrobe/slim-03.jpg",
+   "description": "Slim profile black fluted glass wardrobe shutters."
   },
   {
    "id": "slim-wardrobe-4",
    "name": "LED Fluted Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-04.jpg"
+   "img": "images/slim-wardrobe/slim-04.jpg",
+   "description": "Slim profile fluted glass wardrobe shutters, andar Led light"
   },
   {
    "id": "slim-wardrobe-5",
    "name": "Golden LED Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-05.jpg"
+   "img": "images/slim-wardrobe/slim-05.jpg",
+   "description": "Slim profile golden frame glass wardrobe shutters,"
   },
   {
    "id": "slim-wardrobe-6",
    "name": "Frosted Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-06.jpg"
+   "img": "images/slim-wardrobe/slim-06.jpg",
+   "description": "Slim profile frosted glass wardrobe shutters, black band ke saath."
   },
   {
    "id": "slim-wardrobe-7",
    "name": "Black Mirror Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-07.jpg"
+   "img": "images/slim-wardrobe/slim-07.jpg",
+   "description": "Slim profile black mirror wardrobe shutters golden line ke saath."
   },
   {
    "id": "slim-wardrobe-8",
    "name": "Bronze LED Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-08.jpg"
+   "img": "images/slim-wardrobe/slim-08.jpg",
+   "description": "Slim profile bronze glass wardrobe shutters, andar warm LED light ke saath."
   },
   {
    "id": "slim-wardrobe-9",
    "name": "Copper Fluted Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-09.jpg"
+   "img": "images/slim-wardrobe/slim-09.jpg",
+   "description": "Slim profile copper fluted glass wardrobe shutters."
   },
   {
    "id": "slim-wardrobe-10",
    "name": "White Gloss Slim Wardrobe Shutters",
    "category": "Slim Wardrobe Profile Shutters",
-   "img": "images/slim-wardrobe/slim-10.jpg"
+   "img": "images/slim-wardrobe/slim-10.jpg",
+   "description": "Slim profile white glossy wardrobe shutters, black profile line ke saath."
   },
   {
    "id": "kitchen-profile-shutter-1",
    "name": "Black Glass Kitchen Profile Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-01.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-01.jpg",
+   "description": "Glossy black glass kitchen profile shutter, modern luxury finish."
   },
   {
    "id": "kitchen-profile-shutter-2",
    "name": "Golden LED Kitchen Profile Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-02.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-02.jpg",
+   "description": "Golden glow wala glass kitchen shutter, diamond mirror backsplash ke saath."
   },
   {
    "id": "kitchen-profile-shutter-3",
    "name": "Bronze Glass Kitchen Profile Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-03.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-03.jpg",
+   "description": "Bronze tint glass kitchen shutter, LED shelf light ke saath."
   },
   {
    "id": "kitchen-profile-shutter-4",
    "name": "Bronze Fluted LED Kitchen Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-04.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-04.jpg",
+   "description": "Bronze fluted glass shutter LED light ke saath, warm premium glow."
   },
   {
    "id": "kitchen-profile-shutter-5",
    "name": "Black Fluted Kitchen Profile Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-05.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-05.jpg",
+   "description": "Black profile frame ke saath fluted glass kitchen shutter, premium look."
   },
   {
    "id": "kitchen-profile-shutter-6",
-   "name": "Grey Fluted Kitchen Profile Shutter",
+   "name": "Black Fluted Kitchen Profile Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-06.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-06.jpg",
+   "description": "Plain fluted glass tall unit aur kitchen shutter, clean modern look."
   },
   {
    "id": "kitchen-profile-shutter-7",
-   "name": "Wooden Glass Kitchen Profile Shutter",
+   "name": "Black frame  Glass Kitchen Profile Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-07.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-07.jpg",
+   "description": "Black profile brown glass tinted kitchen shutter, diamond mirror panel ke saath luxury look."
   },
   {
    "id": "kitchen-profile-shutter-8",
    "name": "Bronze Tint Kitchen Profile Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-08.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-08.jpg",
+   "description": "Bronze tint glass kitchen profile shutter, black frame premium finish."
   },
   {
    "id": "kitchen-profile-shutter-9",
    "name": "Tall Glass Kitchen Profile Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-09.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-09.jpg",
+   "description": "Full height glass profile shutter unit, crockery display ke liye perfect."
   },
   {
    "id": "kitchen-profile-shutter-10",
    "name": "Rose Gold Fluted Kitchen Shutter",
    "category": "Kitchen Profile Shutter",
-   "img": "images/kitchen-profile-shutter/kitchen-10.jpg"
+   "img": "images/kitchen-profile-shutter/kitchen-10.jpg",
+   "description": "Rose gold profile mein fluted glass kitchen shutter, soft elegant finish."
   },
   {
    "id": "frame-mirror-1",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-01-arch-curve.jpg"
+   "img": "images/frame-mirror/frame-mirror-01-arch-curve.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-2",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-02-silver-rounded.jpg"
+   "img": "images/frame-mirror/frame-mirror-02-silver-rounded.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-3",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-03-organic-vanity.jpg"
+   "img": "images/frame-mirror/frame-mirror-03-organic-vanity.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-4",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-04-egg-teardrop.jpg"
+   "img": "images/frame-mirror/frame-mirror-04-egg-teardrop.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-5",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-05-wavy-full.jpg"
+   "img": "images/frame-mirror/frame-mirror-05-wavy-full.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-6",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-06-organic-blob.jpg"
+   "img": "images/frame-mirror/frame-mirror-06-organic-blob.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-7",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-07-rounded-full.jpg"
+   "img": "images/frame-mirror/frame-mirror-07-rounded-full.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-8",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-08-arch-standing.jpg"
+   "img": "images/frame-mirror/frame-mirror-08-arch-standing.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-9",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-09-leaning-full.jpg"
+   "img": "images/frame-mirror/frame-mirror-09-leaning-full.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   },
   {
    "id": "frame-mirror-10",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
-   "img": "images/frame-mirror/frame-mirror-10-oval-capsule.jpg"
+   "img": "images/frame-mirror/frame-mirror-10-oval-capsule.jpg",
+   "description": "Frame Mirror design — size aur frame colour aapke hisaab se ban jayega."
   }
  ]
 }
