@@ -45,7 +45,11 @@ img{-webkit-user-drag:none}
 .stat+.stat{border-left:1px solid rgba(255,255,255,.14)}
 .stat b{display:block;font-family:'Playfair Display',Georgia,serif;font-size:27px;font-weight:600;color:var(--white);line-height:1;font-variant-numeric:tabular-nums}
 .stat span{display:block;margin-top:5px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--silver)}
-.scroll-cue{margin-top:26px;width:22px;height:36px;border:1px solid rgba(255,255,255,.45);border-radius:12px;position:relative}
+.since{margin-top:26px;display:flex;align-items:center;gap:14px;font-family:'Playfair Display',Georgia,serif;font-size:19px;letter-spacing:.28em;text-transform:uppercase;background:linear-gradient(90deg,#9fb3c8,#ffffff,#c7d3e2,#ffffff,#9fb3c8);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sinceIn 1.1s cubic-bezier(.2,.7,.2,1) .55s both,shimmer 4.5s linear 1.6s infinite}
+.since::before,.since::after{content:'';width:44px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,238,246,.85));flex:0 0 auto}
+.since::after{background:linear-gradient(90deg,rgba(232,238,246,.85),transparent)}
+@keyframes sinceIn{from{opacity:0;transform:translateY(14px);letter-spacing:.42em}to{opacity:1;transform:none;letter-spacing:.28em}}
+.scroll-cue{margin-top:22px;width:22px;height:36px;border:1px solid rgba(255,255,255,.45);border-radius:12px;position:relative}
 .scroll-cue::after{content:'';position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:4px;background:#e8eef6;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:translateY(0);opacity:1}55%{transform:translateY(11px);opacity:.25}}
 .hero>*{animation:heroIn .85s cubic-bezier(.2,.7,.2,1) both}
@@ -154,6 +158,7 @@ footer .fname{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:
     <div class="stat"><b data-count="113">0</b><span>Designs</span></div>
     <div class="stat"><b data-count="12">0</b><span>Categories</span></div>
   </div>
+  <div class="since">Since 1996</div>
   <div class="scroll-cue" aria-hidden="true"></div>
 </header>
 
