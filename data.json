@@ -2,7 +2,7 @@
  "categories": [
   {
    "name": "Doors",
-   "count": 10,
+   "count": 11,
    "cover": "images/doors/door-01.jpg"
   },
   {
@@ -62,6 +62,13 @@
   }
  ],
  "designs": [
+  {
+   "id": "doors-11",
+   "name": "Slim Aluminum Mocha Brown Mandir Door with Curved Glass Partition",
+   "category": "Doors",
+   "img": "images/doors/door-11.jpg",
+   "description": "Slim aluminum mocha brown frame mandir double door with clear glass and a curved glass partition on the side — the pooja space stays visible, bright and luxurious, with a smooth flowing curve that gives the room an architectural designer look."
+  },
   {
    "id": "slim-wardrobe-12",
    "name": "Slim Wardrobe Profile with Handle — Champagne Beige Glossy Glass",
