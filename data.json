@@ -7,7 +7,7 @@
   },
   {
    "name": "Partition Glass",
-   "count": 10,
+   "count": 11,
    "cover": "images/partition-glass/partition-01.jpg"
   },
   {
@@ -17,7 +17,7 @@
   },
   {
    "name": "Wardrobe Sliding Doors",
-   "count": 10,
+   "count": 9,
    "cover": "images/wardrobe-sliding-doors/wardrobe-01.jpg"
   },
   {
@@ -76,7 +76,7 @@
   {
    "id": "wardrobe-sliding-doors-video-1",
    "name": "16×45 Aluminum Telescopic Sliding Brown Tinted Glass Door",
-   "category": "Wardrobe Sliding Doors",
+   "category": "Partition Glass",
    "img": "images/wardrobe-sliding-doors/16x45-sliding-profile-poster.jpg",
    "description": "16×45 Aluminum Telescopic Sliding Brown Tinted Glass Door",
    "mediaType": "video",
