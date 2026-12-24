@@ -96,6 +96,16 @@ details.card[open] summary::after{content:'–'}
 .rates h3{color:var(--white);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:16px 0 5px;padding-bottom:5px;border-bottom:1px solid rgba(195,206,221,.18)}
 .rates div{display:flex;justify-content:space-between;gap:12px;padding:3.5px 0}
 .rates span:last-child{white-space:nowrap;color:var(--silver);font-weight:600}
+.rate-tools{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
+.rate-tools .btn{min-height:46px;padding:11px 8px;font-size:13.5px}
+.rate-edit{padding:11px 0;border-bottom:1px solid rgba(195,206,221,.11)}
+.rate-edit b{display:block;font-size:13.5px;line-height:1.4;margin-bottom:7px}
+.rate-edit .cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.rate-edit label{margin:0;font-size:10px}
+.rate-edit input{padding:9px 8px;font-size:14px;border-radius:10px}
+.rate-edit input:disabled{opacity:.35}
+#rateMsg{color:#b9f2cd;font-weight:600}
+@media(max-width:380px){.rate-edit .cols{grid-template-columns:1fr 1fr}}
 .foot{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;line-height:1.9}
 .foot a{color:#e6edf7;text-decoration:none;font-weight:600}
 .sticky-bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:616px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:11px 12px 11px 17px;border-radius:19px;background:rgba(8,24,50,.78);border:1px solid rgba(230,238,248,.34);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);box-shadow:var(--inset),0 20px 44px rgba(1,7,18,.58)}
@@ -162,8 +172,8 @@ details.card[open] summary::after{content:'–'}
   </div>
   <label>Dhar (sirf jo chahiye wahi tick karo)</label>
   <div class="checks">
-    <label><input type="checkbox" id="crystal" checked> Crystal Dhar ₹10/RFT</label>
-    <label><input type="checkbox" id="pel"> Pel Dhar ₹35/RFT</label>
+    <label><input type="checkbox" id="crystal" checked> <span id="crystalLabel">Crystal Dhar ₹10/RFT</span></label>
+    <label><input type="checkbox" id="pel"> <span id="pelLabel">Pel Dhar ₹35/RFT</span></label>
   </div>
   <label for="other">Other charge ₹ (ho toh)</label>
   <input id="other" type="number" inputmode="decimal" min="0" placeholder="0">
@@ -199,10 +209,25 @@ details.card[open] summary::after{content:'–'}
   <button class="btn btn-glass no-print" id="clearBtn" type="button" style="margin-top:10px">Naya Bill (sab saaf karo)</button>
 </section>
 
-<details class="card no-print">
-  <summary>Surat Rate List Dekho</summary>
+<details class="card no-print" id="rateCard">
+  <summary>Surat Rate List — Edit Karo</summary>
+  <p class="note">Price badlo aur <b>Rate Save Karo</b> dabao. Naya rate isi phone/browser mein save rahega, page band karke kholo toh bhi wahi rate lagega.</p>
+  <label for="rateSearch">Rate dhundo</label>
+  <input id="rateSearch" type="search" placeholder="Jaise mirror, fluted, 6mm">
+  <div class="row">
+    <div><label for="crystalRate">Crystal Dhar ₹/RFT</label><input id="crystalRate" type="number" inputmode="decimal" min="0"></div>
+    <div><label for="pelRate">Pel Dhar ₹/RFT</label><input id="pelRate" type="number" inputmode="decimal" min="0"></div>
+  </div>
   <div class="rates" id="rateList"></div>
-  <p class="note">Crystal Dhar ₹10/RFT · Pel Dhar ₹35/RFT. Rate list mein jo glass nahi hai, uska custom rate upar likho — calculator rate invent nahi karta.</p>
+  <button class="btn btn-main" id="saveRates" type="button">✓ Rate Save Karo</button>
+  <p class="note" id="rateMsg" role="status"></p>
+  <div class="rate-tools">
+    <button class="btn btn-glass" id="exportRates" type="button">Backup Download</button>
+    <label class="btn btn-glass" for="importRates" style="margin:0;text-transform:none;letter-spacing:0">Backup Import</label>
+    <input id="importRates" type="file" accept="application/json,.json" hidden>
+    <button class="btn btn-glass" id="resetRates" type="button" style="grid-column:1/-1">Purani Surat Rate List Wapas Karo</button>
+  </div>
+  <p class="note">Backup file dusre phone mein import karne se wahi rates wahan bhi aa jayenge. Rate list mein jo glass nahi hai, uska custom rate upar likho — calculator rate invent nahi karta.</p>
 </details>
 
 <p class="foot no-print">
@@ -214,7 +239,7 @@ details.card[open] summary::after{content:'–'}
 
 <script>
 /* Surat rate list — [label, normalRate, toughenedRate|null, fixedChargePerPc?] */
-const GROUPS=[
+const DEFAULT_GROUPS=[
 ["Plain Glass",[
  ["12mm Plain",125,160],["10mm Plain",115,145],["8mm Plain",110,127],
  ["6mm Plain",73,105],["5mm Plain",60,85],["4mm Plain",50,75]]],
@@ -248,32 +273,104 @@ const GROUPS=[
  ["6+6mm Laminated Bend",140,null,400],
  ["12mm Toughened Bend Glass",null,null,0,"Rate ₹1200–1500 range hai — custom rate likho"]]]
 ];
-const CRYSTAL=10,PEL=35,WA="918160177624";
+let CRYSTAL=10,PEL=35;const WA="918160177624",RATE_KEY="sg-rates-v1";
+let GROUPS=JSON.parse(JSON.stringify(DEFAULT_GROUPS));
+function applyRateData(d){
+  GROUPS=JSON.parse(JSON.stringify(DEFAULT_GROUPS));CRYSTAL=10;PEL=35;
+  if(!d||typeof d!=="object")return;
+  if(isFinite(+d.crystal)&&+d.crystal>=0)CRYSTAL=+d.crystal;
+  if(isFinite(+d.pel)&&+d.pel>=0)PEL=+d.pel;
+  const map=d.rates||{};
+  GROUPS.forEach(([,arr])=>arr.forEach(a=>{const r=map[a[0]];if(!r)return;
+    if(r.n!==undefined)a[1]=(r.n===""||r.n==null)?null:+r.n;
+    if(r.t!==undefined)a[2]=(r.t===""||r.t==null)?null:+r.t;
+    if(r.f!==undefined)a[3]=+r.f||0;}));
+}
+try{applyRateData(JSON.parse(localStorage.getItem(RATE_KEY)||"null"))}catch(e){}
 const $=id=>document.getElementById(id);
 const inr=n=>"₹"+Math.round(n).toLocaleString("en-IN");
 const num=(n,d=2)=>Number(n.toFixed(d)).toLocaleString("en-IN",{maximumFractionDigits:d});
 let tough=false,items=[],editIdx=-1;
 
 const sel=$("glass");
-GROUPS.forEach(([g,arr])=>{
-  const og=document.createElement("optgroup");og.label=g;
-  arr.forEach(([label,n,t,f,note])=>{
-    const o=document.createElement("option");
-    o.textContent=label;o.dataset.label=label;
-    o.dataset.normal=n==null?"":n;o.dataset.tough=t==null?"":t;
-    o.dataset.fixed=f||0;o.dataset.note=note||"";
-    og.appendChild(o);
+function buildSelect(keep){
+  const prev=keep||(sel.selectedOptions[0]&&sel.selectedOptions[0].dataset.label)||"6mm Mirror Saint Gobain";
+  sel.innerHTML="";
+  GROUPS.forEach(([g,arr])=>{
+    const og=document.createElement("optgroup");og.label=g;
+    arr.forEach(([label,n,t,f,note])=>{
+      const o=document.createElement("option");
+      o.textContent=label;o.dataset.label=label;
+      o.dataset.normal=n==null?"":n;o.dataset.tough=t==null?"":t;
+      o.dataset.fixed=f||0;o.dataset.note=note||"";
+      og.appendChild(o);
+    });
+    sel.appendChild(og);
   });
-  sel.appendChild(og);
+  const found=[...sel.options].find(o=>o.dataset.label===prev);
+  if(found)sel.value=found.value;
+  $("crystalLabel").textContent="Crystal Dhar ₹"+CRYSTAL+"/RFT";
+  $("pelLabel").textContent="Pel Dhar ₹"+PEL+"/RFT";
+}
+function buildRateEditor(){
+  $("crystalRate").value=CRYSTAL;$("pelRate").value=PEL;
+  $("rateList").innerHTML=GROUPS.map(([g,arr])=>
+    "<h3>"+g+"</h3>"+arr.map(([l,n,t,f])=>
+      '<div class="rate-edit" data-name="'+l.toLowerCase()+'"><b>'+l+'</b><div class="cols">'+
+      '<label>Normal ₹/sqft<input data-rate="'+l+'" data-field="n" type="number" inputmode="decimal" min="0" value="'+(n==null?"":n)+'" placeholder="Custom"></label>'+
+      '<label>Toughened ₹<input data-rate="'+l+'" data-field="t" type="number" inputmode="decimal" min="0" value="'+(t==null?"":t)+'" placeholder="—"></label>'+
+      '<label>Fixed ₹/pc<input data-rate="'+l+'" data-field="f" type="number" inputmode="decimal" min="0" value="'+(f||0)+'"></label>'+
+      "</div></div>"
+    ).join("")
+  ).join("");
+}
+function collectRates(){
+  const rates={};
+  document.querySelectorAll("[data-rate]").forEach(inp=>{
+    const label=inp.dataset.rate;rates[label]=rates[label]||{};
+    rates[label][inp.dataset.field]=inp.value.trim();
+  });
+  return{crystal:$("crystalRate").value.trim(),pel:$("pelRate").value.trim(),rates};
+}
+function persistRates(data,msg){
+  for(const k of["crystal","pel"])if(data[k]===""||!isFinite(+data[k])||+data[k]<0){alert("Dhar rate sahi likho.");return false}
+  for(const label in data.rates)for(const f in data.rates[label]){
+    const v=data.rates[label][f];
+    if(v!==""&&(!isFinite(+v)||+v<0)){alert(label+" ka rate sahi likho.");return false}
+  }
+  try{localStorage.setItem(RATE_KEY,JSON.stringify(data))}catch(e){alert("Save nahi hua — browser storage band hai.");return false}
+  applyRateData(data);buildSelect();buildRateEditor();render();
+  $("rateMsg").textContent=msg||"✓ Rate save ho gaya, ab calculator naya rate use karega.";
+  return true;
+}
+buildSelect();buildRateEditor();
+$("saveRates").onclick=()=>persistRates(collectRates());
+$("resetRates").onclick=()=>{
+  if(!confirm("Purani Surat rate list wapas kar dein? Tumhare badle hue rate hat jayenge."))return;
+  try{localStorage.removeItem(RATE_KEY)}catch(e){}
+  applyRateData(null);buildSelect();buildRateEditor();render();
+  $("rateMsg").textContent="✓ Purani Surat rate list wapas set ho gayi.";
+};
+$("exportRates").onclick=()=>{
+  const blob=new Blob([JSON.stringify(collectRates(),null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
+  a.download="sudarshan-glass-rates.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$("importRates").addEventListener("change",e=>{
+  const file=e.target.files[0];if(!file)return;
+  file.text().then(txt=>{
+    const d=JSON.parse(txt);
+    if(!d||typeof d!=="object"||!d.rates)throw new Error("bad");
+    persistRates(d,"✓ Backup import ho gaya, rates save ho gaye.");
+  }).catch(()=>alert("Ye sahi rate backup file nahi hai."));
+  e.target.value="";
 });
-sel.value=[...sel.options].find(o=>o.dataset.label==="6mm Mirror Saint Gobain").value;
-
-$("rateList").innerHTML=GROUPS.map(([g,arr])=>
-  "<h3>"+g+"</h3>"+arr.map(([l,n,t,f])=>{
-    let r=n==null?"Custom":("₹"+n+(t?" / Tough ₹"+t:"")+(f?" + ₹"+f+"/pc":""));
-    return "<div><span>"+l+"</span><span>"+r+"/sqft</span></div>";
-  }).join("")
-).join("");
+$("rateSearch").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll(".rate-edit").forEach(row=>{
+    row.style.display=!q||row.dataset.name.includes(q)?"":"none";
+  });
+});
 
 function current(){
   const o=sel.selectedOptions[0];
