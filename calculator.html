@@ -588,8 +588,9 @@ function glassTint(label){
 async function buildBillPdf(){
   /* ESTIMATE / ORDER format — landscape, royal blue dark + black premium */
   const W=842,H=595,M=30,CW=W-2*M;
-  const ROYAL="0.02 0.10 0.38",ROYAL2="0.05 0.20 0.62",ROYAL_DARK="0.01 0.06 0.28",
-        SILVER="0.72 0.82 1",INK="0.01 0.06 0.28",GREY="0.10 0.20 0.45",LIGHT="0.93 0.96 1",LINE="0.02 0.10 0.38";
+  /* Professional theme: deep navy + slate ink + silver lines on white */
+  const ROYAL="0.04 0.12 0.30",ROYAL2="0.10 0.28 0.58",ROYAL_DARK="0.03 0.09 0.24",
+        SILVER="0.78 0.84 0.92",INK="0.08 0.11 0.16",GREY="0.36 0.42 0.52",LIGHT="0.94 0.96 0.98",LINE="0.78 0.83 0.90";
   const logo=await loadLogoJpeg();
   const pages=[];let ops=null,y=0,pageNo=0;
   const party=$("party").value.trim(),date=$("billDate").value,phone=$("phone").value.trim(),haste=$("haste").value.trim();
@@ -633,6 +634,7 @@ async function buildBillPdf(){
       rect(0,H-10,W,10,ROYAL_DARK,null);rect(0,H-14,W,4,ROYAL2,null);rect(0,0,W,8,ROYAL_DARK,null);rect(0,8,W,3,ROYAL2,null);
       if(logo)ops.push("q 56 0 0 56 "+M+" "+(H-82)+" cm /Im1 Do Q");
       txtCenter("E S T I M A T E  /  O R D E R",W/2,H-60,32,true,ROYAL);
+      line(W/2-150,H-74,W/2+150,H-74,SILVER,1.4);line(W/2-150,H-77,W/2+150,H-77,ROYAL2,0.7);
       y=H-92;
       /* M/s + Date/Mobile/Haste box */
       const boxH=54,rx=M+CW-250;
@@ -645,7 +647,7 @@ async function buildBillPdf(){
       const meta=[["Date:",dateTxt],["Mobile:",phone],["Haste:",haste]];
       meta.forEach(([k2,v],i)=>{
         const my=y-i*18;
-        rect(rx,my-18,74,18,ROYAL,null);
+        rect(rx,my-18,74,18,ROYAL_DARK,null);
         txt(k2,rx+8,my-13,9.5,true,"1 1 1");
         txt(v||"",rx+82,my-13,10,i===0,GREY);
         if(i<2)line(rx,my-18,W-M,my-18,LINE,0.7);
@@ -665,7 +667,7 @@ async function buildBillPdf(){
   function row(cells,rowH,boldPart){
     ensure(rowH+2);
     const top=y;
-    if(shade)rect(M,top-rowH,CW,rowH,"0.93 0.96 1",null);
+    if(shade)rect(M,top-rowH,CW,rowH,LIGHT,null);
     shade=!shade;
     /* vertical lines */
     colX.forEach(x=>line(x,top,x,top-rowH,LINE,0.6));
