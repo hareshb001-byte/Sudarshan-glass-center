@@ -475,50 +475,30 @@ function renderBill(){
   $("waShare").href="https://wa.me/"+to+"?text="+encodeURIComponent(billText());
 }
 function billText(){
-  const party=$("party").value.trim(),date=$("billDate").value;
   const grand=items.reduce((s,c)=>s+c.total,0);
-  const glassTotal=items.reduce((s,c)=>s+(c.glassAmt||0),0);
-  const extraTotal=grand-glassTotal;
-  const line="━━━━━━━━━━━━━━";
-  const lines=[
-    "*SUDARSHAN GLASS CENTRE*",
-    "_Premium Glass & Interiors · Since 1996_",
-    line,
-    "*ESTIMATE / ORDER*",
-    "Estimate No: "+$("billNo").value,
-  ];
-  if(date)lines.push("Date: "+date.split("-").reverse().join("/"));
-  if(party)lines.push("Client: *"+party+"*");
-  lines.push(line);
-  items.forEach((c,i)=>{
+  const groups=[];const byName={};
+  items.forEach(c=>{
     const name=(c.particular||c.label)+(c.tough&&!c.particular?" (Toughened)":"");
-    lines.push("*"+(i+1)+". "+(c.remark?c.remark+" — ":"")+name+"*");
-    lines.push("   Size: "+c.w+" × "+c.h+" inch × "+c.qty+" pcs");
-    lines.push("   Glass: "+num(c.area)+" sqft × ₹"+num(c.rate,0)+" = "+inr(c.glassAmt));
-    if(c.crystalAmt)lines.push("   Crystal Dhar: "+num(c.rft)+" RFT × ₹"+num(CRYSTAL,0)+" = "+inr(c.crystalAmt));
-    if(c.pelAmt)lines.push("   Pel Dhar: "+num(c.rft)+" RFT × ₹"+num(PEL,0)+" = "+inr(c.pelAmt));
-    if(c.fixed)lines.push("   Bend / Fixed Charge: "+inr(c.fixed));
-    if(c.other)lines.push("   Other Charge: "+inr(c.other));
-    lines.push("   *Amount: "+inr(c.total)+"*");
-    if(i<items.length-1)lines.push("");
+    if(!byName[name]){byName[name]=[];groups.push(name)}
+    byName[name].push(c);
   });
-  lines.push(line);
-  if(items.length>1||extraTotal){
-    lines.push("Glass Total: "+inr(glassTotal));
-    if(extraTotal)lines.push("Dhar / Extra Total: "+inr(extraTotal));
-  }
-  lines.push("*GRAND TOTAL: "+inr(grand)+"*");
-  lines.push(line);
-  lines.push("*Terms:*");
-  lines.push("• Labour & delivery charge extra");
-  lines.push("• 50% advance · 50% before delivery");
-  lines.push("• No guarantee on mirror");
-  lines.push("• Quote valid for 7 days");
-  lines.push("");
-  lines.push("Dhanyavaad 🙏");
-  lines.push("*Sudarshan Glass Centre*");
-  lines.push("WhatsApp: 81601 77624");
-  return lines.join("\n");
+  const blocks=groups.map(name=>{
+    const lines=[name];
+    byName[name].forEach(c=>{
+      lines.push("• "+c.w+"×"+c.h+" – "+c.qty+" PCS = "+inr(c.glassAmt+(c.fixed||0)));
+    });
+    return lines.join("\n");
+  });
+  const crystalRft=items.reduce((s,c)=>s+(c.crystal?c.rft:0),0);
+  const crystalAmt=items.reduce((s,c)=>s+(c.crystalAmt||0),0);
+  if(crystalAmt)blocks.push("Crystal Dhar\n• "+num(crystalRft)+" RFT = "+inr(crystalAmt));
+  const pelRft=items.reduce((s,c)=>s+(c.pel?c.rft:0),0);
+  const pelAmt=items.reduce((s,c)=>s+(c.pelAmt||0),0);
+  if(pelAmt)blocks.push("Pel Dhar\n• "+num(pelRft)+" RFT = "+inr(pelAmt));
+  const otherAmt=items.reduce((s,c)=>s+(c.other||0),0);
+  if(otherAmt)blocks.push("Other Charge\n• "+inr(otherAmt));
+  blocks.push("———\nGRAND TOTAL: "+inr(grand)+"/-");
+  return blocks.join("\n\n");
 }
 $("copyBtn").onclick=async()=>{
   const msg=$("pdfMsg");
