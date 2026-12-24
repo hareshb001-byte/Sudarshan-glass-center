@@ -119,7 +119,26 @@ details.card[open] summary::after{content:'–'}
 .sticky-bar a{margin-left:auto;flex:0 0 auto;padding:12px 17px;border-radius:13px;background:linear-gradient(180deg,#2ee06f,#1eb856);color:#04351a;font:700 14.5px Inter,system-ui,sans-serif;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
 .bill-head{display:none}
 @media (max-width:380px){body{padding-left:11px;padding-right:11px}.card{padding:17px 14px}.row3{gap:7px}.checks{grid-template-columns:1fr}.rect-wrap{flex-basis:76px}.grand b{font-size:29px}.btnrow{grid-template-columns:1fr 1fr}}
-@media (prefers-reduced-motion:reduce){.wrap,.shimmer::after{animation:none}html{scroll-behavior:auto}}
+
+/* Liquid Glass — animated sheen, website navy + white + silver */
+body::after{background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 48%,rgba(195,206,221,.035) 53%,transparent 63%);background-size:220% 220%;animation:liquidDrift 11s ease-in-out infinite alternate}
+@keyframes liquidDrift{from{background-position:115% 0}to{background-position:-15% 0}}
+header img{animation:logoGlow 4.8s ease-in-out infinite}
+@keyframes logoGlow{0%,100%{box-shadow:0 0 0 6px rgba(195,206,221,.10),0 18px 38px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 9px rgba(195,206,221,.18),0 18px 42px rgba(0,0,0,.5),0 0 34px rgba(143,161,184,.28)}}
+.card{isolation:isolate}
+.card::after{content:'';position:absolute;inset:-45% -70%;z-index:0;pointer-events:none;background:linear-gradient(112deg,transparent 42%,rgba(255,255,255,.055) 48%,rgba(255,255,255,.16) 50%,rgba(195,206,221,.05) 53%,transparent 60%);transform:translateX(-58%) rotate(.001deg);animation:cardSheen 7.5s ease-in-out infinite}
+.card:nth-of-type(2)::after{animation-delay:1.4s}.card:nth-of-type(3)::after{animation-delay:2.8s}
+@keyframes cardSheen{0%,58%{transform:translateX(-58%)}88%,100%{transform:translateX(58%)}}
+.card>*{position:relative;z-index:1}
+#billCard::after{background:linear-gradient(112deg,transparent 40%,rgba(255,255,255,.08) 47%,rgba(255,255,255,.22) 50%,rgba(195,206,221,.07) 54%,transparent 62%);animation-duration:6.2s}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:'';position:absolute;inset:-30% -55%;pointer-events:none;background:linear-gradient(112deg,transparent 43%,rgba(255,255,255,.28) 50%,transparent 57%);transform:translateX(-62%);animation:btnSheen 5.8s ease-in-out infinite}
+@keyframes btnSheen{0%,62%{transform:translateX(-62%)}92%,100%{transform:translateX(62%)}}
+.rate-line,.calc .tot,.sticky-bar{position:relative;overflow:hidden}
+.rate-line::after,.calc .tot::after,.sticky-bar::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);background-size:230% 100%;animation:liquidDrift 6.5s ease-in-out infinite alternate}
+.rect::after{animation:rectSheen 5.5s ease-in-out infinite}
+@keyframes rectSheen{0%,55%{transform:translateX(-55%)}90%,100%{transform:translateX(55%)}}
+@media (prefers-reduced-motion:reduce){.wrap,.shimmer::after,body::after,header img,.card::after,.btn::after,.rate-line::after,.calc .tot::after,.sticky-bar::after,.rect::after{animation:none}html{scroll-behavior:auto}}
 @media print{
   body{background:#fff;color:#111;padding:0}
   body::before,body::after{display:none}
@@ -612,6 +631,17 @@ async function buildBillPdf(){
   function line(x1,y1,x2,y2,rgb,lw){
     ops.push(rgb+" RG "+(lw||0.8)+" w "+x1.toFixed(1)+" "+y1.toFixed(1)+" m "+x2.toFixed(1)+" "+y2.toFixed(1)+" l S");
   }
+  function poly(points,fill){
+    ops.push(fill+" rg "+points.map((pt,i)=>pt[0].toFixed(1)+" "+pt[1].toFixed(1)+(i?" l":" m")).join(" ")+" h f");
+  }
+  /* Liquid Glass sheen: soft diagonal light bands (print-safe, no animation in PDF) */
+  function glassSheen(x,yy,w,h,strong){
+    const a=strong?"0.16 0.27 0.45":"0.925 0.945 0.97",b=strong?"0.10 0.20 0.38":"0.965 0.978 0.99",d=Math.min(46,h*.62);
+    poly([[x+w*.16+d,yy],[x+w*.30+d,yy],[x+w*.30,yy+h],[x+w*.16,yy+h]],b);
+    poly([[x+w*.33+d,yy],[x+w*.40+d,yy],[x+w*.40,yy+h],[x+w*.33,yy+h]],a);
+    poly([[x+w*.70+d,yy],[x+w*.76+d,yy],[x+w*.76,yy+h],[x+w*.70,yy+h]],b);
+    line(x+2,yy+h-1,x+w-2,yy+h-1,strong?SILVER:WHITE,0.8);
+  }
   /* columns: Remark Particular SizeX SizeY Qty RunFt SqFt G.Rate E.Rate G.Amt E.Amt T.Amount */
   const hasRemark=items.some(c=>(c.remark||"").trim());
   const COLS=hasRemark?[["REMARK",78,"l"],["PARTICULAR",170,"l"],["SIZE X",40,"r"],["SIZE Y",40,"r"],["QTY",32,"r"],
@@ -625,7 +655,7 @@ async function buildBillPdf(){
     else txt(str,colX[i]+4,yy,size,bold,rgb);
   }
   function tableHead(){
-    rect(M,y-4,CW,20,NAVY,null);
+    rect(M,y-4,CW,20,NAVY,null);glassSheen(M,y-4,CW,20,true);
     rect(M,y-7,CW,3,SILVER,null);
     COLS.forEach((c,i)=>{
       if(c[2]==="r")txtRight(c[0],colX[i]+c[1]-4,y+3,8,true,WHITE);
@@ -637,7 +667,7 @@ async function buildBillPdf(){
     pageNo++;
     rect(0,0,W,H,WHITE,null);
     if(first){
-      rect(0,H-10,W,10,NAVY,null);rect(0,H-14,W,4,NAVY3,null);rect(0,0,W,8,NAVY,null);rect(0,8,W,3,NAVY3,null);
+      rect(0,H-10,W,10,NAVY,null);rect(0,H-14,W,4,NAVY3,null);rect(0,0,W,8,NAVY,null);rect(0,8,W,3,NAVY3,null);glassSheen(0,H-86,W,72,false);
       if(logo){const cx=M+31,cy=H-54,r=29,k=0.5523*r;
         ops.push("q "+cx+" "+(cy+r)+" m "+(cx+k)+" "+(cy+r)+" "+(cx+r)+" "+(cy+k)+" "+(cx+r)+" "+cy+" c "+(cx+r)+" "+(cy-k)+" "+(cx+k)+" "+(cy-r)+" "+cx+" "+(cy-r)+" c "+(cx-k)+" "+(cy-r)+" "+(cx-r)+" "+(cy-k)+" "+(cx-r)+" "+cy+" c "+(cx-r)+" "+(cy+k)+" "+(cx-k)+" "+(cy+r)+" "+cx+" "+(cy+r)+" c W n 62 0 0 62 "+(cx-31)+" "+(cy-31)+" cm /Im1 Do Q");
         ops.push(SILVER+" RG 1.2 w "+cx+" "+(cy+r)+" m "+(cx+k)+" "+(cy+r)+" "+(cx+r)+" "+(cy+k)+" "+(cx+r)+" "+cy+" c "+(cx+r)+" "+(cy-k)+" "+(cx+k)+" "+(cy-r)+" "+cx+" "+(cy-r)+" c "+(cx-k)+" "+(cy-r)+" "+(cx-r)+" "+(cy-k)+" "+(cx-r)+" "+cy+" c "+(cx-r)+" "+(cy+k)+" "+(cx-k)+" "+(cy+r)+" "+cx+" "+(cy+r)+" c S");}
@@ -646,7 +676,7 @@ async function buildBillPdf(){
       y=H-88;
       /* M/s + Date/Mobile/Haste box */
       const boxH=48,rx=M+CW-250;
-      rect(M,y-boxH,CW,boxH,CREAM,LINE,0.9);
+      rect(M,y-boxH,CW,boxH,CREAM,LINE,0.9);glassSheen(M,y-boxH,CW,boxH,false);
       rect(M,y-boxH,44,boxH,NAVY,null);
       txt("M/s.",M+8,y-19,10,true,WHITE);
       pdfWrap(party||"",52).slice(0,2).forEach((l,i)=>txt(l,M+54,y-19-i*14,12,true,NAVY));
@@ -704,7 +734,7 @@ async function buildBillPdf(){
   });
   /* TOTAL row */
   ensure(24);
-  rect(M,y-24,CW,24,NAVY,null);
+  rect(M,y-24,CW,24,NAVY,null);glassSheen(M,y-24,CW,24,true);
   rect(M,y-27,CW,3,SILVER,null);
   txtRight("GRAND TOTAL:  ",W-M-96,y-16,10,true,SILVER);
   txtRight(f2(grand),W-M-6,y-16,12,true,WHITE);
@@ -712,7 +742,7 @@ async function buildBillPdf(){
   /* Terms exact + signature */
   ensure(104);
   y-=14;
-  rect(M,y-80,520,86,CREAM,LINE,0.8);
+  rect(M,y-80,520,86,CREAM,LINE,0.8);glassSheen(M,y-80,520,86,false);
   txt("Terms:",M+12,y,9,true,NAVY3);y-=14;
   ["Labour & Delivery Charge Will Be Extra",
    "50% Payment against Order and 50% Before delivery",
