@@ -32,9 +32,9 @@ img{-webkit-user-drag:none}
 
 /* ---------- HERO ---------- */
 .hero{position:relative;min-height:94svh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:34px 20px 46px;overflow:hidden;isolation:isolate}
-.hero-bg{position:absolute;inset:-12% 0;z-index:-2;background:center/cover no-repeat;will-change:transform;animation:heroZoom 9s ease-out both}
+.hero-bg{position:absolute;inset:-12% 0;z-index:-2;background:32% 16%/cover no-repeat;will-change:transform;animation:heroZoom 9s ease-out both}
 @keyframes heroZoom{from{transform:scale(1.12)}to{transform:scale(1)}}
-.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,10,24,.72),rgba(5,18,40,.34) 38%,rgba(4,12,28,.88) 78%,#050f22)}
+.hero::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(3,10,24,.45),rgba(5,18,40,.18) 30%,rgba(4,12,28,.68) 62%,rgba(3,10,24,.92) 86%,#050f22)}
 .hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(195,206,221,.55),transparent)}
 .eyebrow{letter-spacing:.42em;text-indent:.42em;font-size:10.5px;font-weight:600;color:var(--silver);text-transform:uppercase}
 .logo{width:92px;height:92px;border-radius:50%;border:1px solid rgba(255,255,255,.75);outline:1px solid rgba(195,206,221,.35);outline-offset:5px;object-fit:cover;background:#fff;box-shadow:0 18px 44px rgba(0,0,0,.65);margin-top:18px}
@@ -42,7 +42,8 @@ img{-webkit-user-drag:none}
 .hero h1 em{display:block;font-style:normal;font-weight:500;color:var(--silver)}
 .shimmer{width:min(220px,58vw);height:1px;margin:20px auto 0;background:linear-gradient(90deg,transparent,#e8eef6,transparent);background-size:200% 100%;animation:shimmer 3.2s linear infinite}
 @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
-.hero p{color:#d6deea;margin:16px auto 22px;font-size:14.5px;line-height:1.65;max-width:430px}
+.hero p{color:#e2e9f4;margin:16px auto 22px;font-size:14.5px;line-height:1.65;max-width:430px;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.eyebrow{text-shadow:0 2px 14px rgba(0,0,0,.85)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .btn{padding:12px 22px;border-radius:999px;font-weight:600;font-size:13.5px;letter-spacing:.02em;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
 .btn:active{transform:scale(.97)}
