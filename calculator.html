@@ -605,13 +605,13 @@ function glassTint(label){
   return{fill:"0.88 0.93 0.96",edge:"0.45 0.58 0.70",shine:"1 1 1"};
 }
 async function buildBillPdf(){
-  /* ESTIMATE / ORDER format — landscape, website navy + white + silver theme */
+  /* ESTIMATE / ORDER format — landscape, Emerald Glass deep green + white + silver theme */
   const W=842,H=595,M=30,CW=W-2*M;
-  /* Website theme exact: navy #050f22, navy2 #0a1c3a, navy3 #10294f,
-     white #ffffff, cream #f4f6f9, silver #c3cedd, silver2 #8fa1b8 */
-  const NAVY="0.020 0.059 0.133",NAVY2="0.039 0.110 0.227",NAVY3="0.063 0.161 0.310",
-        WHITE="1 1 1",CREAM="0.957 0.965 0.976",SILVER="0.765 0.808 0.867",
-        SILVER2="0.561 0.631 0.722",LINE="0.918 0.933 0.953";
+  /* Emerald Glass: deep green #04241b, emerald #064e3b, emerald2 #0b6b4f,
+     white #ffffff, mint cream #f2f7f4, silver #c7d8d0, silver2 #7fa093 */
+  const NAVY="0.016 0.141 0.106",NAVY2="0.024 0.306 0.231",NAVY3="0.043 0.420 0.310",
+        WHITE="1 1 1",CREAM="0.949 0.969 0.957",SILVER="0.780 0.847 0.816",
+        SILVER2="0.498 0.627 0.576",LINE="0.863 0.910 0.882";
   const logo=await loadLogoJpeg();
   const pages=[];let ops=null,y=0,pageNo=0;
   const party=$("party").value.trim(),date=$("billDate").value,phone=$("phone").value.trim(),haste=$("haste").value.trim();
@@ -636,7 +636,7 @@ async function buildBillPdf(){
   }
   /* Liquid Glass sheen: soft diagonal light bands (print-safe, no animation in PDF) */
   function glassSheen(x,yy,w,h,strong){
-    const a=strong?"0.16 0.27 0.45":"0.925 0.945 0.97",b=strong?"0.10 0.20 0.38":"0.965 0.978 0.99",d=Math.min(46,h*.62);
+    const a=strong?"0.10 0.38 0.29":"0.905 0.945 0.925",b=strong?"0.05 0.29 0.22":"0.965 0.985 0.972",d=Math.min(46,h*.62);
     poly([[x+w*.16+d,yy],[x+w*.30+d,yy],[x+w*.30,yy+h],[x+w*.16,yy+h]],b);
     poly([[x+w*.33+d,yy],[x+w*.40+d,yy],[x+w*.40,yy+h],[x+w*.33,yy+h]],a);
     poly([[x+w*.70+d,yy],[x+w*.76+d,yy],[x+w*.76,yy+h],[x+w*.70,yy+h]],b);
