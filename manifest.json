@@ -55,20 +55,6 @@
           "purpose": "any maskable"
         }
       ]
-    },
-    {
-      "name": "Glass Calculator",
-      "short_name": "Calculator",
-      "description": "Glass size, rate, dhar aur bill",
-      "url": "./calculator.html",
-      "icons": [
-        {
-          "src": "icons/icon.svg",
-          "sizes": "any",
-          "type": "image/svg+xml",
-          "purpose": "any"
-        }
-      ]
     }
   ]
 }
