@@ -255,7 +255,14 @@ function renderChips(){
 function setCat(name){activeCat=name;renderChips();renderGallery(true);}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function isVideo(d){return d&&(d.mediaType==='video'||!!d.video)&&!!d.video;}
-const vidIO=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{});}else{v.pause();}});},{threshold:.35}):null;
+const vidCache={};
+async function videoUrl(d){if(!d.videoChunks)return d.video;if(vidCache[d.video])return vidCache[d.video];
+ vidCache[d.video]=(async()=>{const parts=await Promise.all(Array.from({length:d.videoChunks},(_,i)=>fetch(d.video+'.part'+String(i+1).padStart(2,'0')+'.txt').then(r=>{if(!r.ok)throw new Error('part');return r.text();})));
+ const bin=atob(parts.join('').trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ return URL.createObjectURL(new Blob([bytes],{type:d.videoType||'video/mp4'}));})();
+ return vidCache[d.video];}
+async function loadVideo(v,d){if(!v.getAttribute('src')){try{v.src=await videoUrl(d);}catch(e){v.src=d.video;}} if(d.img&&typeof imgUrl==='function')imgUrl(d.img).then(u=>v.poster=u);}
+const vidIO=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadVideo(v,v._design).then(()=>v.play().catch(()=>{}));}else{v.pause();}});},{threshold:.35}):null;
 function renderGallery(animate){
   const build=()=>{
     const q=search.value.trim().toLowerCase();
@@ -267,13 +274,13 @@ function renderGallery(animate){
       const el=document.createElement('div');
       el.className='card reveal';
       el.innerHTML=(isVideo(d)
-        ?`<video muted loop playsinline preload="metadata" poster="${esc(d.img)}" src="${esc(d.video)}" aria-label="${esc(d.name)} video"></video><span class="vid-badge">▶ Video</span>`
+        ?`<video muted loop playsinline preload="none" aria-label="${esc(d.name)} video"></video><span class="vid-badge">▶ Video</span>`
         :`<img loading="lazy" data-img="${esc(d.img)}" alt="${esc(d.name)}">`)
         +`<div class="t"><b>${esc(d.name)}</b><span>${esc(d.category)}</span></div>`;
       el.onclick=()=>openLb(d);
       gallery.appendChild(el);
       const v=el.querySelector('video');
-      if(v){if(vidIO)vidIO.observe(v);el.addEventListener('mouseenter',()=>v.play().catch(()=>{}));el.addEventListener('mouseleave',()=>{if(!vidIO)v.pause();});}
+      if(v){v._design=d;if(typeof imgUrl==='function')imgUrl(d.img).then(u=>v.poster=u);if(vidIO)vidIO.observe(v);else loadVideo(v,d);el.addEventListener('mouseenter',()=>loadVideo(v,d).then(()=>v.play().catch(()=>{})));el.addEventListener('mouseleave',()=>{if(!vidIO)v.pause();});}
     });
     hydrate(gallery);watchReveal();
     gallery.classList.remove('fading');
@@ -285,7 +292,7 @@ search.addEventListener('input',()=>renderGallery(false));
 const lb=document.getElementById('lightbox');
 function openLb(d){
   const im=document.getElementById('lbImg'),vd=document.getElementById('lbVideo');
-  if(isVideo(d)){im.style.display='none';vd.style.display='block';vd.poster=d.img||'';if(vd.getAttribute('src')!==d.video)vd.src=d.video;vd.muted=true;vd.play().catch(()=>{});}
+  if(isVideo(d)){im.style.display='none';vd.style.display='block';vd.muted=true;loadVideo(vd,d).then(()=>vd.play().catch(()=>{}));}
   else{vd.pause();vd.removeAttribute('src');vd.load();vd.style.display='none';im.style.display='block';loadImg(im,d.img);}
   im.alt=d.name;
   document.getElementById('lbName').textContent=d.name;
