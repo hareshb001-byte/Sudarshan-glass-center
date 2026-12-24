@@ -262,7 +262,7 @@ async function videoUrl(d){if(!d.videoChunks)return d.video;if(vidCache[d.video]
  const bin=atob(parts.join('').trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
  return URL.createObjectURL(new Blob([bytes],{type:d.videoType||'video/mp4'}));})();
  return vidCache[d.video];}
-async function loadVideo(v,d){if(!v.getAttribute('src')){try{v.src=await videoUrl(d);}catch(e){v.src=d.video;}} if(d.img&&typeof imgUrl==='function')imgUrl(d.img).then(u=>v.poster=u);}
+async function loadVideo(v,d){if(!v.getAttribute('src')){try{v.src=await videoUrl(d);}catch(e){v.src=d.video;}} if(d.img&&typeof imgUrl==='function')imgUrl(d.img).then(u=>{if(u)v.poster=u;});}
 const vidIO=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadVideo(v,v._design).then(()=>v.play().catch(()=>{}));}else{v.pause();}});},{threshold:.35}):null;
 function renderGallery(animate){
   const build=()=>{
@@ -281,7 +281,7 @@ function renderGallery(animate){
       el.onclick=()=>openLb(d);
       gallery.appendChild(el);
       const v=el.querySelector('video');
-      if(v){v._design=d;if(typeof imgUrl==='function')imgUrl(d.img).then(u=>v.poster=u);if(vidIO)vidIO.observe(v);else loadVideo(v,d);el.addEventListener('mouseenter',()=>loadVideo(v,d).then(()=>v.play().catch(()=>{})));el.addEventListener('mouseleave',()=>{if(!vidIO)v.pause();});}
+      if(v){v._design=d;if(typeof imgUrl==='function')imgUrl(d.img).then(u=>{if(u)v.poster=u;});if(vidIO)vidIO.observe(v);else loadVideo(v,d);el.addEventListener('mouseenter',()=>loadVideo(v,d).then(()=>v.play().catch(()=>{})));el.addEventListener('mouseleave',()=>{if(!vidIO)v.pause();});}
     });
     hydrate(gallery);watchReveal();
     gallery.classList.remove('fading');
@@ -349,10 +349,15 @@ fetch('data.json?v='+Date.now()).then(r=>r.json()).then(d=>{
 }).catch(()=>{gallery.innerHTML='<p class="empty">Designs load nahi hue. Page refresh karo.</p>';});
 
 const imgCache={};
-async function imgUrl(p){if(imgCache[p])return imgCache[p];try{const r=await fetch(p+'.txt');if(r.ok){const t=(await r.text()).trim();return imgCache[p]='data:image/jpeg;base64,'+t;}}catch(e){}return imgCache[p]=p;}
-async function loadImg(el,p){el.src=await imgUrl(p);}
+async function imgUrl(p,force){if(imgCache[p]&&!force)return imgCache[p];
+ for(let i=0;i<3;i++){try{const u=p+'.txt'+(i?'?r='+Date.now():'');const r=await fetch(u,i?{cache:'no-store'}:undefined);
+  if(r.ok){const t=(await r.text()).trim();if(t.startsWith('/9j/'))return imgCache[p]='data:image/jpeg;base64,'+t;}}catch(e){}
+  await new Promise(res=>setTimeout(res,400*(i+1)));}
+ return null;}
+async function loadImg(el,p){el.onerror=()=>{el.onerror=null;delete imgCache[p];imgUrl(p,true).then(u=>{if(u)el.src=u;});};
+ const u=await imgUrl(p);if(u)el.src=u;else{const u2=await imgUrl(p,true);if(u2)el.src=u2;}}
 function hydrate(scope){(scope||document).querySelectorAll('img[data-img]:not([data-done])').forEach(el=>{el.dataset.done=1;loadImg(el,el.dataset.img);});}
-imgUrl('images/hero.jpg').then(u=>{document.getElementById('heroBg').style.backgroundImage=`url(${u})`;});
+imgUrl('images/hero.jpg').then(u=>{if(u)document.getElementById('heroBg').style.backgroundImage=`url(${u})`;});
 hydrate();
 const mo=new MutationObserver(()=>hydrate());mo.observe(document.body,{childList:true,subtree:true});
 </script>
