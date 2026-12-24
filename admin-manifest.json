@@ -54,6 +54,32 @@
           "purpose": "any maskable"
         }
       ]
+    },
+    {
+      "name": "Glass Calculator",
+      "short_name": "Calculator",
+      "description": "Glass rate, dhar aur estimate bill",
+      "url": "./calculator.html",
+      "icons": [
+        {
+          "src": "icons/calculator-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml",
+          "purpose": "any"
+        },
+        {
+          "src": "icons/calculator-icon.svg",
+          "sizes": "192x192",
+          "type": "image/svg+xml",
+          "purpose": "any"
+        },
+        {
+          "src": "icons/calculator-icon.svg",
+          "sizes": "512x512",
+          "type": "image/svg+xml",
+          "purpose": "any maskable"
+        }
+      ]
     }
   ]
 }
