@@ -590,7 +590,7 @@ async function buildBillPdf(){
   const W=842,H=595,M=30,CW=W-2*M;
   const ROYAL="0.02 0.10 0.38",ROYAL2="0.05 0.20 0.62",ROYAL_DARK="0.01 0.06 0.28",
         SILVER="0.72 0.82 1",INK="0.01 0.06 0.28",GREY="0.10 0.20 0.45",LIGHT="0.93 0.96 1",LINE="0.02 0.10 0.38";
-  const logo=null;
+  const logo=await loadLogoJpeg();
   const pages=[];let ops=null,y=0,pageNo=0;
   const party=$("party").value.trim(),date=$("billDate").value,phone=$("phone").value.trim(),haste=$("haste").value.trim();
   const dateTxt=date?date.split("-").reverse().join("-"):"";
@@ -631,6 +631,7 @@ async function buildBillPdf(){
     pageNo++;
     if(first){
       rect(0,H-10,W,10,ROYAL_DARK,null);rect(0,H-14,W,4,ROYAL2,null);rect(0,0,W,8,ROYAL_DARK,null);rect(0,8,W,3,ROYAL2,null);
+      if(logo)ops.push("q 56 0 0 56 "+M+" "+(H-82)+" cm /Im1 Do Q");
       txtCenter("E S T I M A T E  /  O R D E R",W/2,H-60,32,true,ROYAL);
       y=H-92;
       /* M/s + Date/Mobile/Haste box */
