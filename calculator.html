@@ -703,8 +703,6 @@ async function buildBillPdf(){
   ensure(24);
   rect(M,y-24,CW,24,ROYAL_DARK,null);
   rect(M,y-27,CW,3,ROYAL2,null);
-  const gTot=items.reduce((s,c)=>s+c.glassAmt,0),eTot=grand-gTot;
-  txt("Glass: "+f2(gTot)+"    Extra: "+f2(eTot),M+10,y-16,9,false,SILVER);
   txtRight("GRAND TOTAL:  ",W-M-96,y-16,10,true,SILVER);
   txtRight(f2(grand),W-M-6,y-16,12,true,"1 1 1");
   y-=24;
