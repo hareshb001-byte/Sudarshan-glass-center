@@ -363,7 +363,7 @@ function newBillNo(){
   return "SG-"+String(d.getFullYear()).slice(2)+String(d.getMonth()+1).padStart(2,"0")+
     String(d.getDate()).padStart(2,"0")+"-"+String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");
 }
-$("billDate").value=new Date().toISOString().slice(0,10);
+const _now=new Date();$("billDate").value=_now.getFullYear()+"-"+String(_now.getMonth()+1).padStart(2,"0")+"-"+String(_now.getDate()).padStart(2,"0");
 $("billNo").value=newBillNo();
 try{
   const s=JSON.parse(localStorage.getItem("sg-calc")||"null");
