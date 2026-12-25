@@ -261,7 +261,18 @@ async function videoUrl(d){if(!d.videoChunks)return d.video;if(vidCache[d.video]
  const bin=atob(parts.join('').trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
  return URL.createObjectURL(new Blob([bytes],{type:d.videoType||'video/mp4'}));})();
  return vidCache[d.video];}
-async function loadVideo(v,d){if(!v.getAttribute('src')){try{v.src=await videoUrl(d);}catch(e){v.src=d.video;}} if(d.img&&typeof imgUrl==='function')imgUrl(d.img).then(u=>{if(u)v.poster=u;});}
+async function loadVideo(v,d){
+  const key=d.video;
+  if(v._videoKey!==key){
+    v._videoKey=key;v.pause();v.removeAttribute('src');v.removeAttribute('poster');v.load();
+    const token=(v._loadToken=(v._loadToken||0)+1);
+    let url;
+    try{url=await videoUrl(d);}catch(e){delete vidCache[d.video];url=d.video;}
+    if(v._loadToken!==token||v._videoKey!==key)return;
+    v.src=url;v.load();
+  }
+  if(d.img&&typeof imgUrl==='function'){const k=key;imgUrl(d.img).then(u=>{if(u&&v._videoKey===k)v.poster=u;});}
+}
 const vidIO=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadVideo(v,v._design).then(()=>v.play().catch(()=>{}));}else{v.pause();}});},{threshold:.35}):null;
 function renderGallery(animate){
   const build=()=>{
@@ -293,7 +304,7 @@ const lb=document.getElementById('lightbox');
 function openLb(d){
   const im=document.getElementById('lbImg'),vd=document.getElementById('lbVideo');
   if(isVideo(d)){im.style.display='none';vd.style.display='block';vd.muted=true;loadVideo(vd,d).then(()=>vd.play().catch(()=>{}));}
-  else{vd.pause();vd.removeAttribute('src');vd.load();vd.style.display='none';im.style.display='block';loadImg(im,d.img);}
+  else{vd.pause();vd._videoKey=null;vd._loadToken=(vd._loadToken||0)+1;vd.removeAttribute('src');vd.removeAttribute('poster');vd.load();vd.style.display='none';im.style.display='block';loadImg(im,d.img);}
   im.alt=d.name;
   document.getElementById('lbName').textContent=d.name;
   document.getElementById('lbCat').textContent=d.category;
@@ -301,7 +312,7 @@ function openLb(d){
   document.getElementById('lbWa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Namaste, mujhe ye design pasand aaya: '+d.name+' ('+d.category+'). Iske baare mein jaankari chahiye.')}`;
   lb.classList.add('open');document.body.style.overflow='hidden';
 }
-function closeLb(){const vd=document.getElementById('lbVideo');vd.pause();lb.classList.remove('open');document.body.style.overflow='';}
+function closeLb(){const vd=document.getElementById('lbVideo');vd.pause();try{vd.currentTime=0;}catch(e){}lb.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('lbClose').onclick=closeLb;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
