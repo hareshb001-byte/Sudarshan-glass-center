@@ -57,11 +57,95 @@
   },
   {
    "name": "Frame Mirror",
-   "count": 10,
+   "count": 22,
    "cover": "images/frame-mirror/frame-mirror-01-arch-curve.jpg"
   }
  ],
  "designs": [
+  {
+   "id": "frame-mirror-11",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-11-arch-gold.jpg",
+   "description": "Arch shape frame mirror in a slim brushed gold frame, wall mounted above a cream console. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-12",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-12-oval-silver.jpg",
+   "description": "Oval shape frame mirror in a slim polished silver frame, styled above a white marble vanity. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-13",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-13-round-rose-gold.jpg",
+   "description": "Round shape frame mirror in a slim rose gold frame, styled above a dressing table. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-14",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-14-capsule-gold.jpg",
+   "description": "Capsule shape full-length frame mirror in a slim brushed gold frame for hallway and dressing areas. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-15",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-15-organic-blob-silver.jpg",
+   "description": "Organic blob shape frame mirror in a slim polished silver frame, styled above a vanity counter. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-16",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-16-wavy-rose-gold.jpg",
+   "description": "Wavy shape full-length frame mirror in a slim rose gold frame for a designer dressing wall. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-17",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-17-egg-gold.jpg",
+   "description": "Egg shape frame mirror in a slim brushed gold frame, styled above a console. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-18",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-18-rounded-rectangle-rose-gold.jpg",
+   "description": "Rounded rectangle full-length frame mirror in a slim rose gold frame, wall mounted for bedroom and dressing spaces. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-19",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-19-d-shape-gold.jpg",
+   "description": "D-shape frame mirror in a slim brushed gold frame, styled above a marble basin vanity. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-20",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-20-teardrop-silver.jpg",
+   "description": "Teardrop shape frame mirror in a slim polished silver frame, styled above a dressing console. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-21",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-21-asymmetrical-arch-rose-gold.jpg",
+   "description": "Asymmetrical arch shape full-length frame mirror in a slim rose gold frame for a modern dressing corner. Size and frame colour can be customised."
+  },
+  {
+   "id": "frame-mirror-22",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-22-full-length-silver.jpg",
+   "description": "Full-length frame mirror in a slim polished silver frame with floor stand, styled in a walk-in wardrobe. Size and frame colour can be customised."
+  },
   {
    "id": "doors-11",
    "name": "Slim Aluminum Mocha Brown Mandir Door with Curved Glass Partition",
