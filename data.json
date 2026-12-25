@@ -169,7 +169,9 @@
    "mediaType": "video",
    "video": "videos/partition-glass/16x45-telescopic-designer-sliding.mp4",
    "videoType": "video/mp4",
-   "videoChunks": 32
+   "videoChunks": 32,
+   "previewVideo": "videos/partition-glass/16x45-telescopic-designer-sliding-preview.mp4",
+   "previewChunks": 13
   },
   {
    "id": "mandir-door-video-1",
@@ -180,7 +182,9 @@
    "mediaType": "video",
    "video": "videos/mandir-door/mandir-inside-sliding-profile.mp4",
    "videoType": "video/mp4",
-   "videoChunks": 26
+   "videoChunks": 26,
+   "previewVideo": "videos/mandir-door/mandir-inside-sliding-profile-preview.mp4",
+   "previewChunks": 10
   },
   {
    "id": "wardrobe-sliding-doors-video-1",
@@ -191,7 +195,9 @@
    "mediaType": "video",
    "video": "videos/wardrobe-sliding-doors/16x45-sliding-profile.mp4",
    "videoType": "video/mp4",
-   "videoChunks": 28
+   "videoChunks": 28,
+   "previewVideo": "videos/wardrobe-sliding-doors/16x45-sliding-profile-preview.mp4",
+   "previewChunks": 8
   },
   {
    "id": "slim-wardrobe-11",

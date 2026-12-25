@@ -117,6 +117,11 @@ h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;color:var(--whit
 .card img,.card video{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1);background:#081a38}
 .card .vid-badge{position:absolute;top:10px;right:10px;z-index:2;padding:5px 10px;border-radius:999px;background:rgba(6,20,44,.62);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-size:10px;letter-spacing:.14em;text-transform:uppercase}
 .card:hover img,.card:active img,.card:hover video{transform:scale(1.05)}
+.card .vidwrap{position:relative}
+.card .vidwrap video{position:absolute;inset:0;height:100%;opacity:0;transition:opacity .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.card .vidwrap video.playing{opacity:1}
+.lb-vidload{display:none;text-align:center;color:#c3cedd;font-size:13px;letter-spacing:.06em;padding:10px 0 2px}
+.lb-vidload.on{display:block}
 .card::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.15) 50%,transparent 60%);transform:translateX(-130%);transition:transform .85s ease;pointer-events:none}
 .card:hover::after,.card:active::after{transform:translateX(130%)}
 .card:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.48);box-shadow:0 24px 50px rgba(1,7,18,.58)}
@@ -205,7 +210,7 @@ footer .fname{font-family:'Playfair Display',Georgia,serif;font-size:21px;color:
   <button class="lb-x" id="lbClose" aria-label="Band karo">&times;</button>
   <div class="lb-in">
     <img id="lbImg" alt="">
-    <video id="lbVideo" controls muted loop playsinline preload="metadata" style="display:none"></video>
+    <video id="lbVideo" controls muted loop playsinline preload="metadata" style="display:none"></video><div class="lb-vidload" id="lbVidLoad">Video load ho raha hai…</div>
     <div class="lb-panel">
       <h3 id="lbName"></h3>
       <p class="c" id="lbCat"></p>
@@ -256,24 +261,41 @@ function setCat(name){activeCat=name;renderChips();renderGallery(true);}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function isVideo(d){return d&&(d.mediaType==='video'||!!d.video)&&!!d.video;}
 const vidCache={};
-async function videoUrl(d){if(!d.videoChunks)return d.video;if(vidCache[d.video])return vidCache[d.video];
- vidCache[d.video]=(async()=>{const parts=await Promise.all(Array.from({length:d.videoChunks},(_,i)=>fetch(d.video+'.part'+String(i+1).padStart(2,'0')+'.txt').then(r=>{if(!r.ok)throw new Error('part');return r.text();})));
- const bin=atob(parts.join('').trim());const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
- return URL.createObjectURL(new Blob([bytes],{type:d.videoType||'video/mp4'}));})();
- return vidCache[d.video];}
-async function loadVideo(v,d){
-  const key=d.video;
-  if(v._videoKey!==key){
-    v._videoKey=key;v.pause();v.removeAttribute('src');v.removeAttribute('poster');v.load();
-    const token=(v._loadToken=(v._loadToken||0)+1);
-    let url;
-    try{url=await videoUrl(d);}catch(e){delete vidCache[d.video];url=d.video;}
-    if(v._loadToken!==token||v._videoKey!==key)return;
-    v.src=url;v.load();
-  }
-  if(d.img&&typeof imgUrl==='function'){const k=key;imgUrl(d.img).then(u=>{if(u&&v._videoKey===k)v.poster=u;});}
+const saveData=!!(navigator.connection&&(navigator.connection.saveData||/2g/.test(navigator.connection.effectiveType||'')));
+async function fetchPart(url){for(let i=0;i<2;i++){try{const r=await fetch(url);if(r.ok)return await r.text();}catch(e){}await new Promise(res=>setTimeout(res,500));}throw new Error('part');}
+function chunkUrl(path,chunks,type){
+  if(!chunks)return Promise.resolve(path);
+  if(vidCache[path])return vidCache[path];
+  vidCache[path]=(async()=>{
+    const parts=new Array(chunks);let next=0;
+    const worker=async()=>{while(next<chunks){const i=next++;parts[i]=await fetchPart(path+'.part'+String(i+1).padStart(2,'0')+'.txt');}};
+    await Promise.all(Array.from({length:Math.min(6,chunks)},worker));
+    const bin=atob(parts.join('').trim());const bytes=new Uint8Array(bin.length);
+    for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([bytes],{type:type||'video/mp4'}));
+  })();
+  vidCache[path].catch(()=>{delete vidCache[path];});
+  return vidCache[path];
 }
-const vidIO=('IntersectionObserver' in window&&!reduced)?new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){loadVideo(v,v._design).then(()=>v.play().catch(()=>{}));}else{v.pause();}});},{threshold:.35}):null;
+/* card videos ek-ek karke background mein load hote hain, page atakti nahi */
+let vidChain=Promise.resolve();
+function queueVideo(fn){const p=vidChain.then(fn,fn);vidChain=p.catch(()=>{});return p;}
+async function loadVideo(v,d,opts){
+  opts=opts||{};
+  const path=(opts.preview&&d.previewVideo)?d.previewVideo:d.video;
+  const chunks=(opts.preview&&d.previewVideo)?d.previewChunks:d.videoChunks;
+  if(d.img&&typeof imgUrl==='function'){const k=path;imgUrl(d.img).then(u=>{if(u&&v._videoKey===k)v.poster=u;});}
+  if(v._videoKey===path&&v.src)return;
+  v._videoKey=path;v.pause();v.classList.remove('playing');v.removeAttribute('src');v.load();
+  const token=(v._loadToken=(v._loadToken||0)+1);
+  let url;
+  try{url=await (opts.priority?chunkUrl(path,chunks,d.videoType):queueVideo(()=>chunkUrl(path,chunks,d.videoType)));}
+  catch(e){url=path;}
+  if(v._loadToken!==token||v._videoKey!==path)return;
+  v.src=url;v.load();
+  await new Promise(res=>{const done=()=>{v.removeEventListener('canplay',done);v.removeEventListener('error',done);res();};v.addEventListener('canplay',done);v.addEventListener('error',done);setTimeout(done,12000);});
+}
+const vidIO=('IntersectionObserver' in window&&!reduced&&!saveData)?new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;v._visible=e.isIntersecting;if(e.isIntersecting){loadVideo(v,v._design,{preview:true}).then(()=>{if(v._visible)v.play().catch(()=>{});});}else{v.pause();}});},{threshold:.12,rootMargin:'260px 0px'}):null;
 function renderGallery(animate){
   const build=()=>{
     const q=search.value.trim().toLowerCase();
@@ -285,13 +307,13 @@ function renderGallery(animate){
       const el=document.createElement('div');
       el.className='card reveal';
       el.innerHTML=(isVideo(d)
-        ?`<video muted loop playsinline preload="none" aria-label="${esc(d.name)} video"></video><span class="vid-badge">▶ Video</span>`
+        ?`<div class="vidwrap"><img loading="lazy" data-img="${esc(d.img)}" alt="${esc(d.name)}"><video muted loop playsinline preload="none" aria-label="${esc(d.name)} video"></video><span class="vid-badge">▶ Video</span></div>`
         :`<img loading="lazy" data-img="${esc(d.img)}" alt="${esc(d.name)}">`)
         +`<div class="t"><b>${esc(d.name)}</b><span>${esc(d.category)}</span></div>`;
       el.onclick=()=>openLb(d);
       gallery.appendChild(el);
       const v=el.querySelector('video');
-      if(v){v._design=d;if(typeof imgUrl==='function')imgUrl(d.img).then(u=>{if(u)v.poster=u;});if(vidIO)vidIO.observe(v);else loadVideo(v,d);el.addEventListener('mouseenter',()=>loadVideo(v,d).then(()=>v.play().catch(()=>{})));el.addEventListener('mouseleave',()=>{if(!vidIO)v.pause();});}
+      if(v){v._design=d;v.addEventListener('playing',()=>v.classList.add('playing'));if(vidIO)vidIO.observe(v);el.addEventListener('mouseenter',()=>{v._visible=true;loadVideo(v,d,{preview:true}).then(()=>{if(v._visible)v.play().catch(()=>{});});});el.addEventListener('mouseleave',()=>{v._visible=false;if(!vidIO)v.pause();});}
     });
     hydrate(gallery);watchReveal();
     gallery.classList.remove('fading');
@@ -303,8 +325,8 @@ search.addEventListener('input',()=>renderGallery(false));
 const lb=document.getElementById('lightbox');
 function openLb(d){
   const im=document.getElementById('lbImg'),vd=document.getElementById('lbVideo');
-  if(isVideo(d)){im.style.display='none';vd.style.display='block';vd.muted=true;loadVideo(vd,d).then(()=>vd.play().catch(()=>{}));}
-  else{vd.pause();vd._videoKey=null;vd._loadToken=(vd._loadToken||0)+1;vd.removeAttribute('src');vd.removeAttribute('poster');vd.load();vd.style.display='none';im.style.display='block';loadImg(im,d.img);}
+  if(isVideo(d)){im.style.display='none';vd.style.display='block';vd.muted=true;const ll=document.getElementById('lbVidLoad');ll.classList.add('on');loadVideo(vd,d,{priority:true}).then(()=>{ll.classList.remove('on');vd.play().catch(()=>{});});}
+  else{vd.pause();vd._videoKey=null;vd._loadToken=(vd._loadToken||0)+1;vd.removeAttribute('src');vd.removeAttribute('poster');vd.load();vd.style.display='none';document.getElementById('lbVidLoad').classList.remove('on');im.style.display='block';loadImg(im,d.img);}
   im.alt=d.name;
   document.getElementById('lbName').textContent=d.name;
   document.getElementById('lbCat').textContent=d.category;
@@ -312,7 +334,7 @@ function openLb(d){
   document.getElementById('lbWa').href=`https://wa.me/${WA}?text=${encodeURIComponent('Namaste, mujhe ye design pasand aaya: '+d.name+' ('+d.category+'). Iske baare mein jaankari chahiye.')}`;
   lb.classList.add('open');document.body.style.overflow='hidden';
 }
-function closeLb(){const vd=document.getElementById('lbVideo');vd.pause();try{vd.currentTime=0;}catch(e){}lb.classList.remove('open');document.body.style.overflow='';}
+function closeLb(){const vd=document.getElementById('lbVideo');vd.pause();document.getElementById('lbVidLoad').classList.remove('on');try{vd.currentTime=0;}catch(e){}lb.classList.remove('open');document.body.style.overflow='';}
 document.getElementById('lbClose').onclick=closeLb;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});

@@ -193,8 +193,8 @@ $('save').onclick=async()=>{
   const {data,sha}=await loadFromGitHub();
   if(editingId){const d=data.designs.find(x=>x.id===editingId);if(!d)throw new Error('Design nahi mila, list refresh karo.');
    d.name=name;d.category=cat;d.description=desc;if(imgPath)d.img=imgPath;
-   if(videoPath){d.video=videoPath;d.mediaType='video';d.videoType=vfile.type||('video/'+videoExt(vfile));}
-   else if(removeVideoFlag){delete d.video;delete d.mediaType;delete d.videoType;}}
+   if(videoPath){d.video=videoPath;d.mediaType='video';d.videoType=vfile.type||('video/'+videoExt(vfile));delete d.previewVideo;delete d.previewChunks;}
+   else if(removeVideoFlag){delete d.video;delete d.mediaType;delete d.videoType;delete d.previewVideo;delete d.previewChunks;}}
   else{const nd={id:'owner-'+stamp,name,category:cat,img:imgPath,description:desc,mediaType:videoPath?'video':'image'};if(videoPath){nd.video=videoPath;nd.videoType=vfile.type||('video/'+videoExt(vfile));}data.designs.unshift(nd);}
   data.categories=categoriesFromDesigns(data.categories,data.designs);
   say('4/4 Save ho raha hai...');
