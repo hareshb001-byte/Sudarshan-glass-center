@@ -63,6 +63,13 @@
  ],
  "designs": [
   {
+   "id": "frame-mirror-23",
+   "name": "Frame Mirror",
+   "category": "Frame Mirror",
+   "img": "images/frame-mirror/frame-mirror-23-triangular-organic-black.jpg",
+   "description": "Triangular organic shape frame mirror in a slim black frame, wall mounted above a white marble basin vanity. Size and frame colour can be customised."
+  },
+  {
    "id": "frame-mirror-11",
    "name": "Frame Mirror",
    "category": "Frame Mirror",
