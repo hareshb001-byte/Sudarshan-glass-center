@@ -12,7 +12,7 @@
   },
   {
    "name": "LED Touch Mirror",
-   "count": 10,
+   "count": 18,
    "cover": "images/led-touch-mirror/mirror-01.jpg"
   },
   {
@@ -415,6 +415,62 @@
    "category": "LED Touch Mirror",
    "img": "images/led-touch-mirror/mirror-10.jpg",
    "description": "Rounded triangular mirror with warm backlit LED edge above a modern basin counter."
+  },
+  {
+   "id": "led-touch-mirror-11",
+   "name": "Round Halo Gold Frame LED Touch Mirror",
+   "category": "LED Touch Mirror",
+   "img": "images/led-touch-mirror/mirror-11.jpg",
+   "description": "Round halo mirror with a slim gold frame and warm backlit LED glow above the basin counter."
+  },
+  {
+   "id": "led-touch-mirror-12",
+   "name": "Capsule Pill Silver Frame LED Touch Mirror",
+   "category": "LED Touch Mirror",
+   "img": "images/led-touch-mirror/mirror-12.jpg",
+   "description": "Tall capsule pill-shape mirror with a silver frame and warm backlit LED glow above the vanity basin."
+  },
+  {
+   "id": "led-touch-mirror-13",
+   "name": "Half-Moon D-Shape Black Frame LED Touch Mirror",
+   "category": "LED Touch Mirror",
+   "img": "images/led-touch-mirror/mirror-13.jpg",
+   "description": "Half-moon D-shape mirror with a slim black frame and backlit LED glow on a dark wall above the basin."
+  },
+  {
+   "id": "led-touch-mirror-14",
+   "name": "Teardrop Rose Gold Frame LED Touch Mirror",
+   "category": "LED Touch Mirror",
+   "img": "images/led-touch-mirror/mirror-14.jpg",
+   "description": "Teardrop-shape mirror with a rose gold frame and warm backlit LED glow above the basin counter."
+  },
+  {
+   "id": "led-touch-mirror-15",
+   "name": "Cloud Shape Frameless Backlit LED Touch Mirror",
+   "category": "LED Touch Mirror",
+   "img": "images/led-touch-mirror/mirror-15.jpg",
+   "description": "Cloud-shape frameless mirror with a soft backlit LED halo above the vanity basin."
+  },
+  {
+   "id": "led-touch-mirror-16",
+   "name": "Rounded Hexagon Black Frame LED Touch Mirror",
+   "category": "LED Touch Mirror",
+   "img": "images/led-touch-mirror/mirror-16.jpg",
+   "description": "Rounded hexagon mirror with a slim black frame and backlit LED glow above the basin counter."
+  },
+  {
+   "id": "led-touch-mirror-17",
+   "name": "Asymmetrical Arch Gold Frame LED Touch Mirror",
+   "category": "LED Touch Mirror",
+   "img": "images/led-touch-mirror/mirror-17.jpg",
+   "description": "Asymmetrical arch mirror with a slim gold frame and warm backlit LED glow above the vanity basin."
+  },
+  {
+   "id": "led-touch-mirror-18",
+   "name": "Full-Length Arch Silver Frame LED Touch Mirror",
+   "category": "LED Touch Mirror",
+   "img": "images/led-touch-mirror/mirror-18.jpg",
+   "description": "Full-length arch mirror with a silver frame and backlit LED glow beside the floating vanity."
   },
   {
    "id": "wardrobe-sliding-doors-1",
